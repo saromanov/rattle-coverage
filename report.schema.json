@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rattle verification coverage report 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "build", "functions"],
+  "anyOf": [{"required":["verification"]},{"required":["implementation"]},{"required":["contract"]},{"required":["review"]}],
+  "properties": {
+    "version": {"const":"0.1"},
+    "build": {
+      "type":"object", "additionalProperties":false,
+      "required":["repository","revision","crate","target","features","scope","tests","toolchain"],
+      "properties":{
+        "repository":{"$ref":"#/$defs/text"},
+        "revision":{"$ref":"#/$defs/text"},
+        "crate":{"$ref":"#/$defs/text"},
+        "target":{"$ref":"#/$defs/text"},
+        "features":{"$ref":"#/$defs/list"},
+        "scope":{"enum":["public","all","reachable"]},
+        "tests":{"type":"boolean"},
+        "toolchain":{"$ref":"#/$defs/text"}
+      }
+    },
+    "functions":{
+      "type":"object","propertyNames":{"$ref":"#/$defs/text"},
+      "additionalProperties":{
+        "type":"object","additionalProperties":false,"required":["path","line"],
+        "properties":{"path":{"$ref":"#/$defs/text"},"line":{"type":"integer","minimum":1}}
+      }
+    },
+    "verification":{
+      "type":"object","additionalProperties":false,
+      "required":["producer","inventory","verdict","results"],
+      "properties":{
+        "producer":{"$ref":"#/$defs/text"},
+        "inventory":{"enum":["complete","partial"]},
+        "verdict":{"enum":["checked","failed","skipped","unknown"]},
+        "artifact":{"$ref":"#/$defs/text"},
+        "axioms":{"$ref":"#/$defs/list"},
+        "assumptions":{"$ref":"#/$defs/list"},
+        "exclusions":{"$ref":"#/$defs/list"},
+        "results":{"type":"object","additionalProperties":{"$ref":"#/$defs/result"}}
+      },
+      "if":{"properties":{"verdict":{"const":"checked"}}},
+      "then":{"required":["artifact"]},
+      "else":{"properties":{"results":{"additionalProperties":{"properties":{
+        "proved":{"maxItems":0}
+      }}}}}
+    },
+    "implementation":{"$ref":"#/$defs/run"},
+    "contract":{"$ref":"#/$defs/run"},
+    "review":{
+      "type":"object","additionalProperties":false,"required":["producer","base","findings"],
+      "properties":{
+        "producer":{"$ref":"#/$defs/text"},"base":{"$ref":"#/$defs/text"},
+        "findings":{"type":"array","items":{
+          "type":"object","additionalProperties":false,"required":["rule","message","path","line"],
+          "properties":{
+            "rule":{"$ref":"#/$defs/text"},"message":{"$ref":"#/$defs/text"},
+            "path":{"$ref":"#/$defs/text"},"line":{"type":"integer","minimum":1},
+            "function":{"$ref":"#/$defs/text"}
+          }
+        }}
+      }
+    }
+  },
+  "$defs":{
+    "text":{"type":"string","minLength":1},
+    "list":{"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/text"}},
+    "result":{
+      "type":"object","additionalProperties":false,"required":["requires","ensures","proved"],
+      "properties":{
+        "requires":{"$ref":"#/$defs/list"},"ensures":{"$ref":"#/$defs/list"},
+        "proved":{"type":"array","uniqueItems":true,"items":{"enum":["ensures","never_panics","total"]}}
+      },
+      "if":{"properties":{"proved":{"contains":{"const":"ensures"}}}},
+      "then":{"properties":{"ensures":{"minItems":1}}}
+    },
+    "run":{
+      "type":"object","additionalProperties":false,
+      "required":["producer","profile","mode","control","extent","mutants"],
+      "properties":{
+        "producer":{"$ref":"#/$defs/text"},"profile":{"$ref":"#/$defs/text"},
+        "mode":{"enum":["trial","checked"]},
+        "control":{"enum":["passed","failed","unknown"]},
+        "extent":{"enum":["full","incremental","partial"]},
+        "mutants":{"type":"object","propertyNames":{"$ref":"#/$defs/text"},"additionalProperties":{
+          "type":"object","additionalProperties":false,"required":["function","operator","change","outcome"],
+          "properties":{
+            "function":{"$ref":"#/$defs/text"},"operator":{"$ref":"#/$defs/text"},
+            "change":{"$ref":"#/$defs/text"},"artifact":{"$ref":"#/$defs/text"},
+            "outcome":{"enum":["rejected","survived","compile_error","timeout","error","skipped"]}
+          }
+        }}
+      }
+    }
+  }
+}

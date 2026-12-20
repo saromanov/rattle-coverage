@@ -1,0 +1,52 @@
+{
+  "version": "0.1",
+  "build": {
+    "repository": "example/math", "revision": "head-demo", "crate": "math",
+    "target": "x86_64-unknown-linux-gnu", "features": [],
+    "scope": "public", "tests": false, "toolchain": "rattle-demo"
+  },
+  "functions": {
+    "math::max": {"path": "src/lib.rt", "line": 8},
+    "math::parse": {"path": "src/lib.rt", "line": 20}
+  },
+  "verification": {
+    "producer": "example-exporter@1", "inventory": "complete",
+    "verdict": "checked", "artifact": "head-demo/verdict",
+    "axioms": [], "assumptions": [], "exclusions": [],
+    "results": {
+      "math::max": {
+        "requires": [], "ensures": ["result >= a", "result >= b"],
+        "proved": ["ensures", "total"]
+      },
+      "math::parse": {"requires": [], "ensures": [], "proved": ["never_panics"]}
+    }
+  },
+  "implementation": {
+    "producer": "example-mutator@1", "profile": "constants-v1",
+    "mode": "trial", "control": "passed", "extent": "full",
+    "mutants": {
+      "math::max/body/max-int": {
+        "function": "math::max", "operator": "constant",
+        "change": "Always return the largest integer", "outcome": "survived"
+      }
+    }
+  },
+  "contract": {
+    "producer": "example-mutator@1", "profile": "clauses-v1",
+    "mode": "checked", "control": "passed", "extent": "full",
+    "mutants": {
+      "math::max/ensures/lower-bound-a": {
+        "function": "math::max", "operator": "delete_ensures",
+        "change": "Remove result >= a", "outcome": "survived",
+        "artifact": "head-demo/drop-bound/verdict"
+      }
+    }
+  },
+  "review": {
+    "producer": "example-review@1", "base": "base-demo",
+    "findings": [{
+      "rule": "contract-changed", "function": "math::max",
+      "path": "src/lib.rt", "line": 8, "message": "Check removal of the input equality clause."
+    }]
+  }
+}
