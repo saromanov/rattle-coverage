@@ -1,0 +1,9 @@
+// A declined request must preserve the previous booking.
+#[total]
+pub fn reserve(slot: u64, owner: u64, id: u64) -> (u64, u64, u64)
+    ensures status { result.2 ≤ 1 }
+    ensures accepted { result.2 ≡ 1 → (result.0 ≡ slot) × (result.1 ≡ id) }
+    ensures rejected { result.2 ≡ 0 → result.0 ≡ slot }
+{
+    if owner != 0 { (slot, owner, 0) } else { (slot, id, 1) }
+}

@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Rattle verification coverage report 0.1",
+  "title": "Rattle verification coverage report 0.2",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "build", "functions"],
   "anyOf": [{"required":["verification"]},{"required":["implementation"]},{"required":["contract"]},{"required":["review"]}],
   "properties": {
-    "version": {"const":"0.1"},
+    "version": {"enum":["0.1","0.2"]},
     "build": {
       "type":"object", "additionalProperties":false,
       "required":["repository","revision","crate","target","features","scope","tests","toolchain"],
@@ -58,12 +58,18 @@
           "properties":{
             "rule":{"$ref":"#/$defs/text"},"message":{"$ref":"#/$defs/text"},
             "path":{"$ref":"#/$defs/text"},"line":{"type":"integer","minimum":1},
-            "function":{"$ref":"#/$defs/text"}
+            "function":{"$ref":"#/$defs/text"},
+            "branch_selector":{"$ref":"#/$defs/text"},
+            "result_projection":{"$ref":"#/$defs/text"}
           }
         }}
       }
     }
   },
+  "if":{"properties":{"version":{"const":"0.1"}}},
+  "then":{"properties":{"review":{"properties":{"findings":{"items":{
+    "properties":{"branch_selector":false,"result_projection":false}
+  }}}}}},
   "$defs":{
     "text":{"type":"string","minLength":1},
     "list":{"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/text"}},

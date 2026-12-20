@@ -1,0 +1,24 @@
+{
+  "version": "0.2",
+  "build": {
+    "repository": "example/booking",
+    "revision": "after",
+    "crate": "booking",
+    "target": "unknown",
+    "features": [],
+    "scope": "all",
+    "tests": false,
+    "toolchain": "source-only"
+  },
+  "functions": {
+    "booking::reserve": {
+      "path": "src/lib.rt",
+      "line": 4
+    }
+  },
+  "review": {
+    "producer": "example-review@1",
+    "base": "common-ancestor",
+    "findings": []
+  }
+}

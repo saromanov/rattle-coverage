@@ -1,4 +1,4 @@
-# Rattle verification coverage report v0.1
+# Rattle verification coverage report v0.2
 
 This working draft defines one JSON document per crate, revision and build configuration.
 The [schema](report.schema.json) uses [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12).
@@ -23,7 +23,7 @@ Other rules below, including identifier stability, remain the responsibility of 
 
 ## Writing and merging reports
 
-- Emit `version` as the string `"0.1"` and include at least one evidence section. Omission means unavailable.
+- Emit `version` as the string `"0.2"` and include at least one evidence section. Omission means unavailable.
   Reject duplicate JSON keys during parsing. Use immutable revision and
   toolchain identifiers, sorted enabled features, and a target identifying
   the executable when scope is reachable. Use repository-relative paths and
@@ -75,6 +75,38 @@ implementation harder to prove. Preserve the operator and actual edit.
 An adapter for rattle-review could emit this section alone. Source edits are
 review prompts. Semantic implication requires independent evidence.
 
+### Branch-level review findings (v0.2)
+
+The schema still accepts v0.1 reports. Only v0.2 permits the two new
+optional nonempty strings on each `review.findings[]` entry.
+
+| Field | Meaning | Example |
+| --- | --- | --- |
+| `branch_selector` | Guard identifying the contract branch | `result.2 ≡ 0` |
+| `result_projection` | Component the reviewer examined | `result.1` |
+
+Either field can be omitted. For branch comparisons, supply both and use
+stable producer-specific spelling. The comparator uses exact string equality
+and does not normalize expressions. Use a fully qualified function ID when
+available. Otherwise the file path identifies the scope.
+
+[diff.jq](scripts/diff.jq) compares two review snapshots from the same
+producer (including version) against the same `review.base`. Missing sections
+or different producers or bases yield `review: null`. Use the same review
+scope and rules for both snapshots. An empty findings array means the
+review ran and reported nothing.
+
+The identity combines rule, function ID (or path), selector and projection.
+Line numbers and messages are display metadata. Duplicate identities cause
+an error. Entries missing either new field are excluded from matching and
+counted in `unmatched_base` and `unmatched_head`. Check those counts before
+interpreting the delta, especially when migrating from v0.1.
+
+`new_findings` contains head-only observations and `resolved_findings`
+contains base-only observations. Resolved means the structured observation
+disappeared. Changes to identifiers or review scope can also cause this.
+Neither list changes proof counts. See the [booking fixture](examples/booking/README.md).
+
 ## Comparison boundaries
 
 The sample diff compares matching functions and unordered clause strings.
@@ -82,9 +114,9 @@ Formatting edits can appear as removal plus addition. It compares recorded
 proof flags only between checked builds. For mutations it reports only matched
 rejected-to-survived transitions under matching producer, profile and mode.
 An empty transition list covers only matched cases. Null means unavailable
-or incomparable. New sites, removed functions, trust changes and review
+or incomparable. New sites, removed functions, trust changes and unstructured review
 findings require separate inspection in this prototype. Do not gate merges
 on a composite score.
 
-Before freezing 0.1, agree on stable compiler function IDs, how AnTT evidence
+Before freezing 0.2, agree on stable compiler function IDs, how AnTT evidence
 maps to source clauses, and which proof dependencies a mutation run rebuilds.

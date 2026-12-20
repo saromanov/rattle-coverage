@@ -2,8 +2,8 @@
 def require_symbol($key):
   if $mode == "checked" and ($known | has($key) | not)
   then error("missing theorem symbol: " + $key) else . end;
-{version:"0.1", build:{$repository,$revision,crate:$name,$target,features:[],scope:"all",tests:false,toolchain:$tool},
- functions:{}, verification:({producer:"rattle-coverage@0.1",inventory:"complete",verdict:$mode,results:{}}
+{version:"0.2", build:{$repository,$revision,crate:$name,$target,features:[],scope:"all",tests:false,toolchain:$tool},
+ functions:{}, verification:({producer:"rattle-coverage@0.2",inventory:"complete",verdict:$mode,results:{}}
  + if $mode=="checked" then {artifact:($name+".verdict")} else {} end)} |
 reduce (inputs | split("\t")) as [$id,$path,$line,$kind,$value] (.;
   ("Rattle-"+$name+"-contracts."+($id|split("::")[1:]|join("-"))) as $key |

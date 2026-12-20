@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "build": {
+    "repository": "example/booking", "revision": "before", "crate": "booking",
+    "target": "unknown", "features": [], "scope": "all", "tests": false,
+    "toolchain": "source-only"
+  },
+  "functions": {"booking::reserve": {"path": "src/lib.rt", "line": 3}},
+  "review": {
+    "producer": "example-review@1", "base": "common-ancestor",
+    "findings": [{
+      "function": "booking::reserve", "path": "src/lib.rt", "line": 6,
+      "rule": "unmentioned-result-projection",
+      "branch_selector": "result.2 ≡ 0",
+      "result_projection": "result.1",
+      "message": "The rejection clause leaves the owner unspecified."
+    }]
+  }
+}

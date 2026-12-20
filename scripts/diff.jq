@@ -1,3 +1,19 @@
+# Only compare findings that identify both a branch and a result component.
+def review_index:
+  [.findings[] | select(.branch_selector and .result_projection) |
+    {key:([.rule, .function, (if .function then null else .path end), .branch_selector, .result_projection] | tojson),
+     value:.}] |
+  if (unique_by(.key)|length) != length then error("ambiguous review finding identity")
+  else from_entries end;
+def review_delta($x;$y):
+  if $x == null or $y == null or $x.producer != $y.producer or $x.base != $y.base
+  then null
+  else ($x | review_index) as $old | ($y | review_index) as $new |
+    {new_findings:[(($new|keys)-($old|keys))[] | $new[.]],
+     resolved_findings:[(($old|keys)-($new|keys))[] | $old[.]],
+     unmatched_base:(($x.findings|length)-($old|length)),
+     unmatched_head:(($y.findings|length)-($new|length))}
+  end;
 def guarantees:
   .proved | if index("total") then (. + ["never_panics"] | unique) else sort end;
 def rates:
@@ -30,4 +46,5 @@ then error("expected two comparable builds") else
    select(($p|sort)!=($q|sort)) |
    {function:$id,field:$field,removed:($p-$q),added:($q-$p)}],
  implementation:transitions($a.implementation;$b.implementation),
+ review:review_delta($a.review;$b.review),
  contract:transitions($a.contract;$b.contract)} end

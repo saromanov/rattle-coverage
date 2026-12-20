@@ -6,7 +6,7 @@ A function can still pass verification after someone removes an important
 postcondition. Counting functions with proofs can hide that change.
 This project proposes a shared JSON format for comparing Rattle builds in CI.
 
-**Draft v0.1** · [Specification](SPECIFICATION.md) · [JSON Schema](report.schema.json) · [Discussion in Rattle #355](https://github.com/anthropics/rattle/issues/355)
+**Draft v0.2** · [Specification](SPECIFICATION.md) · [JSON Schema](report.schema.json) · [Discussion in Rattle #355](https://github.com/anthropics/rattle/issues/355)
 
 ## Try the example
 
@@ -54,6 +54,19 @@ Tools can contribute these sections independently. An optional `review`
 section records findings about a specific diff. The comparison script flags
 textual changes for review. It cannot determine whether two clauses are
 logically equivalent.
+
+## Compare branch-level review findings
+
+In the [booking example](examples/booking/README.md), the rejection clause
+leaves the owner unspecified. The corrected contract preserves it. Run
+
+```sh
+jq -s -f scripts/diff.jq examples/booking/before.json examples/booking/after.json
+```
+
+The diff reports one resolved finding and no new findings. Proof counts
+remain unavailable. Run `tests/review.sh` with Bash, jq and Python jsonschema
+to check the example and compatibility with v0.1.
 
 ## Check a report
 
