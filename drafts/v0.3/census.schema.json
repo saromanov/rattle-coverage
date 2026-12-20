@@ -1,0 +1,38 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Rattle source census companion document (v0.3 draft)",
+  "type":"object","additionalProperties":false,
+  "required":["version","kind","source","producer","unit","groups","totals"],
+  "properties":{
+    "version":{"const":"0.3-draft"},
+    "kind":{"const":"source_census"},
+    "unit":{"const":"fn_regex_match"},
+    "source":{
+      "type":"object","additionalProperties":false,
+      "required":["repository","revision","root"],
+      "properties":{
+        "repository":{"$ref":"#/$defs/text"},
+        "revision":{"$ref":"#/$defs/text"},
+        "root":{"$ref":"#/$defs/text"}
+      }
+    },
+    "producer":{
+      "type":"object","additionalProperties":false,"required":["name","revision"],
+      "properties":{"name":{"$ref":"#/$defs/text"},"revision":{"$ref":"#/$defs/text"}}
+    },
+    "groups":{"type":"object","additionalProperties":{"$ref":"#/$defs/group"}},
+    "totals":{"$ref":"#/$defs/group"}
+  },
+  "$defs":{
+    "text":{"type":"string","minLength":1},
+    "group":{
+      "type":"object","additionalProperties":false,"required":["requires","ensures"],
+      "properties":{"requires":{"$ref":"#/$defs/counts"},"ensures":{"$ref":"#/$defs/counts"}}
+    },
+    "counts":{
+      "type":"object","required":["equation","implication","predicate","bound","absent"],
+      "propertyNames":{"enum":["equation","implication","predicate","bound","absent"]},
+      "additionalProperties":{"type":"integer","minimum":0}
+    }
+  }
+}

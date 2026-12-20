@@ -1,0 +1,23 @@
+{
+  "original": {
+    "equation": 17200,
+    "implication": 2304,
+    "predicate": 15820,
+    "bound": 1978,
+    "absent": 38222
+  },
+  "stop_at_next_signature": {
+    "equation": 10515,
+    "implication": 1673,
+    "predicate": 9854,
+    "bound": 852,
+    "absent": 52630
+  },
+  "regular_files_only": {
+    "equation": 15432,
+    "implication": 2230,
+    "predicate": 14711,
+    "bound": 1897,
+    "absent": 35961
+  }
+}

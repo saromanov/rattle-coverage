@@ -1,0 +1,48 @@
+{
+  "version": "0.3-draft",
+  "kind": "source_census",
+  "source": {
+    "repository": "saromanov/ratwc",
+    "revision": "3f232cf7384dd2cf896a5c0ff1eeec64779e0c4f",
+    "root": "src"
+  },
+  "producer": {
+    "name": "Zdgsd/rattle-pm/contract-census",
+    "revision": "ce7b5e8764d7d996d4fadbdfa56fa362b44c96b6"
+  },
+  "unit": "fn_regex_match",
+  "groups": {
+    "(library)": {
+      "requires": {
+        "absent": 6,
+        "bound": 1,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 6,
+        "bound": 0,
+        "equation": 1,
+        "implication": 0,
+        "predicate": 0
+      }
+    }
+  },
+  "totals": {
+    "requires": {
+      "absent": 6,
+      "bound": 1,
+      "equation": 0,
+      "implication": 0,
+      "predicate": 0
+    },
+    "ensures": {
+      "absent": 6,
+      "bound": 0,
+      "equation": 1,
+      "implication": 0,
+      "predicate": 0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+--- contract-census
++++ bounded
+@@ -48,10 +48,11 @@
+     still counts (the missing half is None).
+     """
+     out = []
+-    for m in FN_RE.finditer(text):
++    matches = list(FN_RE.finditer(text))
++    for index, m in enumerate(matches):
+         name = m.group("name")
+         # Scan forward from the signature for `requires {` / `ensures {`.
+-        tail = text[m.end():]
++        tail = text[m.end():matches[index+1].start() if index+1 < len(matches) else len(text)]
+         req, ens = _extract_block(tail, "requires"), _extract_block(tail, "ensures")
+         out.append({"fn": name, "requires": req, "ensures": ens})
+     return out

@@ -8,6 +8,8 @@ This project proposes a shared JSON format for comparing Rattle builds in CI.
 
 **Draft v0.2** · [Specification](SPECIFICATION.md) · [JSON Schema](report.schema.json) · [Discussion in Rattle #355](https://github.com/anthropics/rattle/issues/355)
 
+[Explore the v0.3 source census prototype](drafts/v0.3/README.md) for the contract-census importer, reproduction steps and limitations.
+
 ## Try the example
 
 You only need Git and `jq` for this walkthrough. On Ubuntu or Debian, install

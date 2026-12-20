@@ -1,0 +1,640 @@
+{
+  "version": "0.3-draft",
+  "kind": "source_census",
+  "source": {
+    "repository": "anthropics/rattle",
+    "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "root": "rattle"
+  },
+  "producer": {
+    "name": "Zdgsd/rattle-pm/contract-census",
+    "revision": "ce7b5e8764d7d996d4fadbdfa56fa362b44c96b6"
+  },
+  "unit": "fn_regex_match",
+  "groups": {
+    "(library)": {
+      "requires": {
+        "absent": 44524,
+        "bound": 8642,
+        "equation": 2178,
+        "implication": 180,
+        "predicate": 16879
+      },
+      "ensures": {
+        "absent": 36449,
+        "bound": 1840,
+        "equation": 16370,
+        "implication": 2258,
+        "predicate": 15486
+      }
+    },
+    "borrows": {
+      "requires": {
+        "absent": 7,
+        "bound": 18,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 0,
+        "bound": 0,
+        "equation": 25,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "bounds": {
+      "requires": {
+        "absent": 355,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 333,
+        "bound": 0,
+        "equation": 20,
+        "implication": 0,
+        "predicate": 2
+      }
+    },
+    "calls": {
+      "requires": {
+        "absent": 14,
+        "bound": 0,
+        "equation": 2,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 8,
+        "bound": 0,
+        "equation": 8,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "chars": {
+      "requires": {
+        "absent": 6,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 3,
+        "bound": 0,
+        "equation": 2,
+        "implication": 0,
+        "predicate": 1
+      }
+    },
+    "claims": {
+      "requires": {
+        "absent": 6,
+        "bound": 3,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 8,
+        "bound": 0,
+        "equation": 1,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "closures": {
+      "requires": {
+        "absent": 56,
+        "bound": 25,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 10
+      },
+      "ensures": {
+        "absent": 51,
+        "bound": 5,
+        "equation": 31,
+        "implication": 0,
+        "predicate": 4
+      }
+    },
+    "constants": {
+      "requires": {
+        "absent": 100,
+        "bound": 2,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 66,
+        "bound": 2,
+        "equation": 34,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "derived": {
+      "requires": {
+        "absent": 33,
+        "bound": 6,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 32,
+        "bound": 0,
+        "equation": 7,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "dyns": {
+      "requires": {
+        "absent": 218,
+        "bound": 0,
+        "equation": 13,
+        "implication": 0,
+        "predicate": 18
+      },
+      "ensures": {
+        "absent": 154,
+        "bound": 26,
+        "equation": 52,
+        "implication": 0,
+        "predicate": 17
+      }
+    },
+    "elements": {
+      "requires": {
+        "absent": 30,
+        "bound": 31,
+        "equation": 1,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 24,
+        "bound": 7,
+        "equation": 31,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "endings": {
+      "requires": {
+        "absent": 34,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 22,
+        "bound": 0,
+        "equation": 12,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "families": {
+      "requires": {
+        "absent": 55,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 55,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "flags": {
+      "requires": {
+        "absent": 11,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 10,
+        "bound": 0,
+        "equation": 1,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "generic_defaults": {
+      "requires": {
+        "absent": 42,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 27,
+        "bound": 0,
+        "equation": 9,
+        "implication": 0,
+        "predicate": 6
+      }
+    },
+    "generic_methods": {
+      "requires": {
+        "absent": 9,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 9,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "ghosts": {
+      "requires": {
+        "absent": 1,
+        "bound": 3,
+        "equation": 3,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 0,
+        "bound": 6,
+        "equation": 1,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "hiding": {
+      "requires": {
+        "absent": 32,
+        "bound": 0,
+        "equation": 2,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 12,
+        "bound": 0,
+        "equation": 22,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "invariants": {
+      "requires": {
+        "absent": 84,
+        "bound": 11,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 36,
+        "bound": 15,
+        "equation": 44,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "laws": {
+      "requires": {
+        "absent": 4,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 3,
+        "bound": 0,
+        "equation": 1,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "levels": {
+      "requires": {
+        "absent": 2,
+        "bound": 0,
+        "equation": 1,
+        "implication": 0,
+        "predicate": 6
+      },
+      "ensures": {
+        "absent": 9,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "lifetimes": {
+      "requires": {
+        "absent": 253,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 245,
+        "bound": 0,
+        "equation": 8,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "lists": {
+      "requires": {
+        "absent": 1,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 1,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "macros": {
+      "requires": {
+        "absent": 1,
+        "bound": 5,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 0,
+        "bound": 0,
+        "equation": 2,
+        "implication": 0,
+        "predicate": 4
+      }
+    },
+    "markers": {
+      "requires": {
+        "absent": 14,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 14,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "places": {
+      "requires": {
+        "absent": 24,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 5,
+        "bound": 1,
+        "equation": 18,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "pointers": {
+      "requires": {
+        "absent": 53,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 9
+      },
+      "ensures": {
+        "absent": 46,
+        "bound": 0,
+        "equation": 7,
+        "implication": 0,
+        "predicate": 9
+      }
+    },
+    "recursion": {
+      "requires": {
+        "absent": 51,
+        "bound": 1,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 37,
+        "bound": 0,
+        "equation": 15,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "resources": {
+      "requires": {
+        "absent": 277,
+        "bound": 10,
+        "equation": 54,
+        "implication": 0,
+        "predicate": 18
+      },
+      "ensures": {
+        "absent": 258,
+        "bound": 18,
+        "equation": 83,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "scalars": {
+      "requires": {
+        "absent": 65,
+        "bound": 18,
+        "equation": 7,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 31,
+        "bound": 21,
+        "equation": 37,
+        "implication": 0,
+        "predicate": 1
+      }
+    },
+    "trees": {
+      "requires": {
+        "absent": 23,
+        "bound": 1,
+        "equation": 4,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 20,
+        "bound": 1,
+        "equation": 7,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "tuples": {
+      "requires": {
+        "absent": 9,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 1,
+        "bound": 0,
+        "equation": 8,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "unasked": {
+      "requires": {
+        "absent": 108,
+        "bound": 4,
+        "equation": 0,
+        "implication": 4,
+        "predicate": 16
+      },
+      "ensures": {
+        "absent": 86,
+        "bound": 0,
+        "equation": 25,
+        "implication": 0,
+        "predicate": 21
+      }
+    },
+    "chunks": {
+      "requires": {
+        "absent": 2,
+        "bound": 1,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 0
+      },
+      "ensures": {
+        "absent": 2,
+        "bound": 0,
+        "equation": 1,
+        "implication": 0,
+        "predicate": 0
+      }
+    },
+    "exprc": {
+      "requires": {
+        "absent": 31,
+        "bound": 6,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 2
+      },
+      "ensures": {
+        "absent": 18,
+        "bound": 0,
+        "equation": 14,
+        "implication": 4,
+        "predicate": 3
+      }
+    },
+    "ray_tracer": {
+      "requires": {
+        "absent": 178,
+        "bound": 182,
+        "equation": 5,
+        "implication": 2,
+        "predicate": 21
+      },
+      "ensures": {
+        "absent": 58,
+        "bound": 6,
+        "equation": 142,
+        "implication": 26,
+        "predicate": 156
+      }
+    },
+    "rounding": {
+      "requires": {
+        "absent": 4,
+        "bound": 0,
+        "equation": 0,
+        "implication": 0,
+        "predicate": 22
+      },
+      "ensures": {
+        "absent": 4,
+        "bound": 0,
+        "equation": 2,
+        "implication": 0,
+        "predicate": 20
+      }
+    },
+    "zlib": {
+      "requires": {
+        "absent": 93,
+        "bound": 210,
+        "equation": 23,
+        "implication": 0,
+        "predicate": 55
+      },
+      "ensures": {
+        "absent": 85,
+        "bound": 30,
+        "equation": 160,
+        "implication": 16,
+        "predicate": 90
+      }
+    }
+  },
+  "totals": {
+    "requires": {
+      "absent": 46810,
+      "bound": 9179,
+      "equation": 2293,
+      "implication": 186,
+      "predicate": 17056
+    },
+    "ensures": {
+      "absent": 38222,
+      "bound": 1978,
+      "equation": 17200,
+      "implication": 2304,
+      "predicate": 15820
+    }
+  }
+}
