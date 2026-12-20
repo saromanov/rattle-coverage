@@ -1,0 +1,102 @@
+{
+  "version": "0.1",
+  "build": {
+    "repository": "saromanov/ratwc",
+    "revision": "3f232cf7384dd2cf896a5c0ff1eeec64779e0c4f",
+    "crate": "ratwc",
+    "target": "x86_64-linux",
+    "features": [],
+    "scope": "all",
+    "tests": false,
+    "toolchain": "rattle@3237c1496bb7566637d2bacf51c67d8c984d4e56 --proved --release --build-only --name ratwc"
+  },
+  "functions": {
+    "ratwc::scan": {
+      "path": "src/main.rt",
+      "line": 18
+    },
+    "ratwc::count": {
+      "path": "src/main.rt",
+      "line": 48
+    },
+    "ratwc::main": {
+      "path": "src/main.rt",
+      "line": 88
+    },
+    "ratwc::show": {
+      "path": "src/main.rt",
+      "line": 174
+    },
+    "ratwc::kernel::matching": {
+      "path": "src/kernel.rt",
+      "line": 8
+    },
+    "ratwc::lines::scan": {
+      "path": "src/lines.rt",
+      "line": 6
+    },
+    "ratwc::lines::range": {
+      "path": "src/lines.rt",
+      "line": 28
+    },
+    "ratwc::lines::parallel": {
+      "path": "src/lines.rt",
+      "line": 42
+    }
+  },
+  "verification": {
+    "producer": "rattle-coverage@0.1",
+    "inventory": "complete",
+    "verdict": "checked",
+    "results": {
+      "ratwc::scan": {
+        "requires": [],
+        "ensures": [],
+        "proved": []
+      },
+      "ratwc::count": {
+        "requires": [],
+        "ensures": [],
+        "proved": []
+      },
+      "ratwc::main": {
+        "requires": [],
+        "ensures": [],
+        "proved": []
+      },
+      "ratwc::show": {
+        "requires": [],
+        "ensures": [],
+        "proved": []
+      },
+      "ratwc::kernel::matching": {
+        "requires": [
+          "64 ≤ length bytes.now"
+        ],
+        "ensures": [
+          "(i : ℕ) → i < 64 → specs.test_bit result i ≡ specs.has_at bytes.now i byte"
+        ],
+        "proved": [
+          "ensures",
+          "total"
+        ]
+      },
+      "ratwc::lines::scan": {
+        "requires": [],
+        "ensures": [],
+        "proved": []
+      },
+      "ratwc::lines::range": {
+        "requires": [],
+        "ensures": [],
+        "proved": []
+      },
+      "ratwc::lines::parallel": {
+        "requires": [],
+        "ensures": [],
+        "proved": []
+      }
+    },
+    "artifact": "ratwc.verdict"
+  }
+}

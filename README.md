@@ -67,9 +67,47 @@ Expect one `true` per file. This checks references and evidence across fields.
 For a full structural check, also validate each file against
 [report.schema.json](report.schema.json) with a compatible JSON Schema validator.
 
+
+## Generate a report from a Rattle project
+
+See the [ratwc example](examples/ratwc/README.md) and its [generated JSON](examples/ratwc/report.json) for a real checked build.
+
+The experimental [generator](scripts/generate) builds the committed Git
+`HEAD` in isolation. Uncommitted edits are excluded. Use a new output
+directory for each run. On Linux x86-64 it needs Bash, Git, GNU awk, jq,
+tar, file, GNU core utilities and a Rattle installation with `rattle-run`
+and `UPSTREAM_COMMIT` under `$RATTLE_HOME` (default `~/.rattle`).
+
+```sh
+scripts/generate ../ratwc ./coverage ratwc
+jq '.verification.results["ratwc::kernel::matching"]' coverage/report.json
+```
+
+The last argument defaults to the project directory name. The generator
+runs a fresh `--proved --release --build-only` build and compares the output
+with the verdict byte for byte. Keep the verdict alongside the JSON.
+A build or mapping failure exits nonzero. Use
+`scripts/generate --scan ../ratwc ./scan ratwc` without Rattle to collect
+declarations only. This sets the verdict to `skipped` and leaves every
+`proved` array empty.
+
+The adapter targets simple `src/main.rt` crates with one level of file
+modules, one named free function per declaration, single-line signatures
+and separate single-line contract clauses. It counts private functions,
+excludes generated code and closures, and assumes no features or tests.
+Methods, conditional compilation, macros generating items, block comments
+and complex syntax are outside its scope. The line scanner can reject or
+misread unsupported layouts. Review the inventory before relying on counts.
+
+The adapter matches explicit declarations with generated contract names
+in the checked theorem. This is a toolchain-specific heuristic, not a
+compiler evidence API. It does not extract axioms or perform mutation tests.
+Tested with Rattle `3237c149` and [ratwc at 3f232cf](https://github.com/saromanov/ratwc/tree/3f232cf7384dd2cf896a5c0ff1eeec64779e0c4f).
+Run `tests/ratwc.sh ../ratwc` with that checkout and Python jsonschema
+installed to exercise both modes and the failure path.
+
 ## Contribute
 
-This repository contains a format proposal and example scripts. It does
-not yet collect evidence from Rattle or AnTT. If you maintain a verification
+The generator is experimental. If you maintain a verification
 or mutation tool, [open an issue](https://github.com/saromanov/rattle-coverage/issues)
 with a sample of its output and any fields the format cannot express.

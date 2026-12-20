@@ -1,0 +1,23 @@
+($symbols | split("\n") | INDEX(.)) as $known |
+def require_symbol($key):
+  if $mode == "checked" and ($known | has($key) | not)
+  then error("missing theorem symbol: " + $key) else . end;
+{version:"0.1", build:{$repository,$revision,crate:$name,$target,features:[],scope:"all",tests:false,toolchain:$tool},
+ functions:{}, verification:({producer:"rattle-coverage@0.1",inventory:"complete",verdict:$mode,results:{}}
+ + if $mode=="checked" then {artifact:($name+".verdict")} else {} end)} |
+reduce (inputs | split("\t")) as [$id,$path,$line,$kind,$value] (.;
+  ("Rattle-"+$name+"-contracts."+($id|split("::")[1:]|join("-"))) as $key |
+  if $kind=="function" then
+    if .functions[$id] then error("duplicate function "+$id) else . end |
+    (if $value=="total" then require_symbol($key+"-total_if") elif $value=="never_panics" then require_symbol($key+"-panics_only_if") else . end) |
+    .functions[$id]={path:$path,line:($line|tonumber)} |
+    .verification.results[$id]={requires:[],ensures:[],proved:(
+      if $mode=="checked" and $value!="" then [$value] else [] end)}
+  else
+    require_symbol($key+"-"+$kind+"-as-written") |
+    .verification.results[$id][$kind] += [$value] |
+    if $mode=="checked" and $kind=="ensures" then
+      .verification.results[$id].proved |= (["ensures"] + (. - ["ensures"]))
+    else . end
+  end
+) | if .functions=={} then error("no functions found") else . end

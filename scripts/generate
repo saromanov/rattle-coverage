@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+scripts=$(cd "$(dirname "$0")" && pwd)
+mode=checked
+if [[ ${1:-} == --scan ]]; then mode=skipped; shift; fi
+if (( $# < 2 || $# > 3 )); then
+  echo 'usage: generate [--scan] PROJECT NEW_OUTPUT_DIR [CRATE_NAME]' >&2
+  exit 2
+fi
+root=$(realpath "$1")
+out=$(realpath -m "$2")
+name=${3:-$(basename "$root")}
+[[ $name =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]] || { echo 'Specify a valid crate name' >&2; exit 2; }
+[[ ! -e $out ]] || { echo "Output already exists: $out" >&2; exit 2; }
+cd "$root"
+[[ -z $(git rev-parse --show-prefix) && -f src/main.rt ]] || { echo 'Expected a Git root with src/main.rt' >&2; exit 2; }
+rev=$(git rev-parse HEAD)
+repo=$(git remote get-url origin 2>/dev/null || basename "$root")
+case "$repo" in
+  https://github.com/*|git@github.com:*) repo=${repo#https://github.com/}; repo=${repo#git@github.com:}; repo=${repo%.git} ;;
+  *) repo=$(basename "$root") ;;
+esac
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+mkdir "$tmp/srcroot" "$tmp/report"
+git archive "$rev" | tar -x -C "$tmp/srcroot"
+cd "$tmp/srcroot"
+[[ -f src/main.rt && -z $(find . -type l -print -quit) ]] || { echo 'Missing tracked main or unsupported symlink' >&2; exit 1; }
+echo "Using committed snapshot $repo@$rev" >&2
+gawk -v crate="$name" -f "$scripts/inventory.awk" src/main.rt > "$tmp/rows"
+tool=source-only
+target=unknown
+: > "$tmp/symbols"
+if [[ $mode == checked ]]; then
+  home=${RATTLE_HOME:-$HOME/.rattle}
+  tool="rattle@$(cat "$home/UPSTREAM_COMMIT") --proved --release --build-only --name $name"
+  target=x86_64-linux
+  XDG_CACHE_HOME="$tmp/cache" "$home/bin/rattle-run" --proved --release --build-only --name "$name" -o "$tmp/output" . >&2
+  stem=("$tmp"/cache/rattleup/*/"$name.verdict")
+  cmp "$tmp/output" "${stem[0]}"
+  file "$tmp/output" | grep -q 'ELF 64-bit.*x86-64'
+  cp "${stem[0]}" "$tmp/report/$name.verdict"
+  chmod 644 "$tmp/report/$name.verdict"
+  theorem=${stem[0]%.verdict}.theorem
+  [[ -s $theorem ]] || { echo "Missing theorem" >&2; exit 1; }
+  { LC_ALL=C grep -aoE "Rattle-$name-contracts\.[a-zA-Z0-9_-]+" "$theorem" || test $? = 1; } | sort -u > "$tmp/symbols"
+fi
+jq -Rn --arg name "$name" --arg revision "$rev" --arg repository "$repo" \
+  --arg mode "$mode" --arg tool "$tool" --arg target "$target" --rawfile symbols "$tmp/symbols" \
+  -f "$scripts/report.jq" < "$tmp/rows" > "$tmp/report/report.json"
+jq -e -f "$scripts/check.jq" "$tmp/report/report.json" >/dev/null
+mkdir -p "$(dirname "$out")"
+mv -T "$tmp/report" "$out"
+echo "$out/report.json"
