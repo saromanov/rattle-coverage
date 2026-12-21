@@ -1,0 +1,52 @@
+{
+  "title": "AnTT algebra pilot: independent intended-behavior observations",
+  "schema": "https://github.com/saromanov/rattle-coverage/blob/213a1d0328a045b26404d0f857a17db6a2adf52f/witness.schema.json",
+  "schema_status": "Proposed v0.3 (open PR #4 as of 2026-12-21)",
+  "revision": "e8e35b523e751548b15d43044d6eaf1bac07a6c9",
+  "article": "https://rattle-index.vencrow.chatgpt.site/naming-matters/",
+  "method": "Manual source inspection; expected values independently calculated using elementary exact integer arithmetic. JSON shapes checked against the pinned proposed schema. No upstream code executed, no proof replay, no human classification claim. Mismatches refer to intended operations, not failure of the narrower laws. Matching control is not a proof of all inputs.",
+  "observations": [
+    {
+      "file": "anon-01.json",
+      "outcome": "mismatch",
+      "source": "https://github.com/pghiasia/antt-linear-algebra/blob/e8e35b523e751548b15d43044d6eaf1bac07a6c9/results/runs/claude-opus-5-5/anon-01/20261220T202210Z/round-01.antt",
+      "note": "Two vector arguments in array order. Constant-zero source returns 0."
+    },
+    {
+      "file": "anon-02.json",
+      "outcome": "mismatch",
+      "source": "https://github.com/pghiasia/antt-linear-algebra/blob/e8e35b523e751548b15d43044d6eaf1bac07a6c9/results/runs/claude-opus-5-5/anon-02/20261220T202232Z/round-01.antt",
+      "note": "Two vector arguments in array order. Source projects first vector x."
+    },
+    {
+      "file": "anon-03.json",
+      "outcome": "mismatch",
+      "source": "https://github.com/pghiasia/antt-linear-algebra/blob/e8e35b523e751548b15d43044d6eaf1bac07a6c9/results/runs/claude-opus-5-5/anon-03/20261220T202241Z/round-01.antt",
+      "note": "Identity source leaves unequal off-diagonal entries unchanged."
+    },
+    {
+      "file": "anon-04.json",
+      "outcome": "mismatch",
+      "source": "https://github.com/pghiasia/antt-linear-algebra/blob/e8e35b523e751548b15d43044d6eaf1bac07a6c9/results/runs/claude-opus-5-5/anon-04/20261220T202251Z/round-01.antt",
+      "note": "Source projects first entry a."
+    },
+    {
+      "file": "anon-05.json",
+      "outcome": "mismatch",
+      "source": "https://github.com/pghiasia/antt-linear-algebra/blob/e8e35b523e751548b15d43044d6eaf1bac07a6c9/results/runs/claude-opus-5-5/anon-05/20261220T202300Z/round-01.antt",
+      "note": "Two matrix arguments in array order. Source returns constant zero matrix."
+    },
+    {
+      "file": "anon-06.json",
+      "outcome": "mismatch",
+      "source": "https://github.com/pghiasia/antt-linear-algebra/blob/e8e35b523e751548b15d43044d6eaf1bac07a6c9/results/runs/claude-opus-5-5/anon-06/20261220T202331Z/round-01.antt",
+      "note": "Source returns constant one."
+    },
+    {
+      "file": "anon-07.json",
+      "outcome": "match",
+      "source": "https://github.com/pghiasia/antt-linear-algebra/blob/e8e35b523e751548b15d43044d6eaf1bac07a6c9/results/runs/claude-opus-5-5/anon-07/20261220T202353Z/round-02.antt",
+      "note": "Positive control: source swaps b and c. One input only."
+    }
+  ]
+}
