@@ -6,7 +6,9 @@ A function can still pass verification after someone removes an important
 postcondition. Counting functions with proofs can hide that change.
 This project proposes a shared JSON format for comparing Rattle builds in CI.
 
-**Draft v0.2** · [Specification](SPECIFICATION.md) · [JSON Schema](report.schema.json) · [Discussion in Rattle #355](https://github.com/anthropics/rattle/issues/355)
+**Draft v0.3** · [Specification](SPECIFICATION.md) · [JSON Schema](report.schema.json) · [Discussion in Rattle #355](https://github.com/anthropics/rattle/issues/355)
+
+[Try the determinant and max witnesses](examples/witnesses/README.md) to compare a concrete result with an independent expectation, even without a proof verdict.
 
 [Explore the v0.3 source census prototype](drafts/v0.3/README.md) for the contract-census importer, reproduction steps and limitations.
 

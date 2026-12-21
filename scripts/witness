@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Check linked observations or compare two explicit evaluations."""
+import json
+import sys
+from decimal import Decimal
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, ValidationError
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key: {key}")
+        result[key] = value
+    return result
+
+
+def invalid(token):
+    raise ValueError(f"invalid JSON number: {token}")
+
+
+def load(path, schema):
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique,
+                      parse_constant=invalid, parse_float=Decimal)
+    schema.validate(data)
+    return data
+
+
+def validator(name):
+    schema = json.loads((ROOT / f"{name}.schema.json").read_text())
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema)
+
+
+def canonical(value):
+    # JSON booleans and numbers are distinct even though True == 1 in Python.
+    if isinstance(value, dict):
+        return {key: canonical(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [canonical(item) for item in value]
+    if isinstance(value, bool):
+        return ("boolean", value)
+    return value
+
+
+def check(report_path):
+    report = load(report_path, validator("report"))
+    root = report_path.resolve().parent
+    count = 0
+    for finding in report.get("review", {}).get("findings", []):
+        if "witness_artifact" not in finding:
+            continue
+        path = (root / finding["witness_artifact"]).resolve(strict=True)
+        if not path.is_relative_to(root) or not path.is_file():
+            raise ValueError(f"invalid bundle member: {path}")
+        observation = load(path, witness)
+        subject = {k: report["build"][k] for k in ("repository", "revision")}
+        subject["path"] = finding["path"]
+        if "function" in finding:
+            fn = finding["function"]
+            if report["functions"].get(fn, {}).get("path") != finding["path"]:
+                raise ValueError(f"unknown function or inconsistent path: {fn}")
+            subject["function"] = fn
+        if subject != observation["subject"]:
+            raise ValueError(f"subject mismatch: {path}")
+        if canonical(observation["observed"]) == canonical(observation["expected"]):
+            raise ValueError(f"finding requires a mismatch: {path}")
+        count += 1
+    return {"checked_witnesses": count}
+
+
+def compare(before, after):
+    def context(item):
+        subject = dict(item["subject"])
+        del subject["revision"]
+        return canonical([subject, item["intent"], item["scope"], item["method"],
+                          item["input"], item["expected"]])
+
+    def outcome(item):
+        return "match" if canonical(item["observed"]) == canonical(item["expected"]) else "mismatch"
+
+    if context(before) != context(after):
+        return {"comparable": False}
+    return {"comparable": True, "before": outcome(before), "after": outcome(after)}
+
+
+if __name__ == "__main__":
+    try:
+        witness = validator("witness")
+        args = sys.argv[1:]
+        if len(args) == 2 and args[0] == "check":
+            result = check(Path(args[1]))
+        elif len(args) == 3 and args[0] == "compare":
+            result = compare(*(load(Path(p), witness) for p in args[1:]))
+        else:
+            sys.exit("usage: witness check REPORT | witness compare BEFORE AFTER")
+        print(json.dumps(result))
+    except (ValueError, OSError, ValidationError) as error:
+        sys.exit(str(error))
