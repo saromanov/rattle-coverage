@@ -1,0 +1,2 @@
+determinant(a,b,c,d) = 1
+max(x,y) = 255

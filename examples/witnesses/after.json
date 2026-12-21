@@ -1,0 +1,28 @@
+{
+  "version": "0.3",
+  "build": {
+    "repository": "example/math",
+    "revision": "after",
+    "crate": "math",
+    "target": "synthetic",
+    "features": [],
+    "scope": "all",
+    "tests": false,
+    "toolchain": "source-only"
+  },
+  "functions": {
+    "math::determinant": {
+      "path": "math.txt",
+      "line": 1
+    },
+    "math::max": {
+      "path": "math.txt",
+      "line": 2
+    }
+  },
+  "review": {
+    "producer": "example-review@1",
+    "base": "common-ancestor",
+    "findings": []
+  }
+}

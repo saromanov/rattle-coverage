@@ -1,0 +1,10 @@
+{
+  "version": "0.3",
+  "subject": {"repository": "example/math", "revision": "before", "path": "math.txt", "function": "math::max"},
+  "intent": "larger input by ascending sort v1",
+  "scope": "two unsigned 8-bit integers",
+  "method": "source-evaluation",
+  "input": [2, 3],
+  "observed": 255,
+  "expected": 3
+}

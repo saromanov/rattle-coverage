@@ -1,4 +1,4 @@
-# Rattle verification coverage report v0.2
+# Rattle verification coverage report v0.3
 
 This working draft defines one JSON document per crate, revision and build configuration.
 The [schema](report.schema.json) uses [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12).
@@ -23,7 +23,7 @@ Other rules below, including identifier stability, remain the responsibility of 
 
 ## Writing and merging reports
 
-- Emit `version` as the string `"0.2"` and include at least one evidence section. Omission means unavailable.
+- Emit `version` as the string `"0.3"` for this draft and include at least one evidence section. Omission means unavailable.
   Reject duplicate JSON keys during parsing. Use immutable revision and
   toolchain identifiers, sorted enabled features, and a target identifying
   the executable when scope is reachable. Use repository-relative paths and
@@ -77,7 +77,7 @@ review prompts. Semantic implication requires independent evidence.
 
 ### Branch-level review findings (v0.2)
 
-The schema still accepts v0.1 reports. Only v0.2 permits the two new
+The schema still accepts v0.1 and v0.2 reports. From v0.2 onward it permits two
 optional nonempty strings on each `review.findings[]` entry.
 
 | Field | Meaning | Example |
@@ -107,6 +107,42 @@ contains base-only observations. Resolved means the structured observation
 disappeared. Changes to identifiers or review scope can also cause this.
 Neither list changes proof counts. See the [booking fixture](examples/booking/README.md).
 
+### Intended behavior witnesses (v0.3)
+
+A review finding may include `witness_artifact`, a relative JSON file path
+under the directory containing the report. Use simple file names as defined
+in the report schema. Bundle the file with the report. Earlier report
+versions reject this field. The source census remains a separate prototype,
+and the existing verification-only generator continues to emit v0.2.
+
+Use [witness.schema.json](witness.schema.json) for each observation.
+`subject` repeats the build repository and pinned revision, the finding path
+and, when present, its function ID. Use `intent` to identify the independent
+reference definition and its version. Change it when the expectation changes.
+`scope` identifies the evaluation domain and relevant conditions, including
+configuration, numeric semantics and any restrictions. Record how the result
+was obtained in `method` (`source-evaluation` or `runtime-test`).
+
+Record `input`, `observed` and independently derived `expected` as JSON values.
+A linked finding requires a mismatch. A matching re-evaluation can be kept
+as a standalone artifact. Neither outcome changes proof or mutation counts.
+The checker validates records and links. It does not execute programs or
+authenticate the reference definition.
+
+Run `scripts/witness check REPORT` alongside `scripts/check.jq`. Run
+`scripts/witness compare BEFORE AFTER` on two explicit observation files.
+Only revision and observed value may vary for a comparable pair. The tool
+compares JSON values independently of object key order, preserving array order and
+distinguishing booleans from numbers. Numbers use exact decimal
+comparison. A change of intent, scope, method, subject identity, input or
+expected value yields `{"comparable":false}`. A match covers one input only.
+
+The branch diff never reads artifacts. A finding without both branch fields
+remains unmatched. If both are supplied, only branch identity participates
+in that diff. A missing witness never establishes a fix. See the
+[worked examples](examples/witnesses/README.md).
+
+
 ## Comparison boundaries
 
 The sample diff compares matching functions and unordered clause strings.
@@ -118,5 +154,5 @@ or incomparable. New sites, removed functions, trust changes and unstructured re
 findings require separate inspection in this prototype. Do not gate merges
 on a composite score.
 
-Before freezing 0.2, agree on stable compiler function IDs, how AnTT evidence
+Before freezing 0.3, agree on stable compiler function IDs, how AnTT evidence
 maps to source clauses, and which proof dependencies a mutation run rebuilds.

@@ -1,0 +1,10 @@
+{
+  "version": "0.3",
+  "subject": {"repository": "example/math", "revision": "after", "path": "math.txt", "function": "math::determinant"},
+  "intent": "2x2 determinant by signed permutation sum v1",
+  "scope": "integer matrices, row-major, exact arithmetic",
+  "method": "source-evaluation",
+  "input": [[0, 0], [0, 0]],
+  "observed": 0,
+  "expected": 0
+}

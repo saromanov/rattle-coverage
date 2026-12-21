@@ -1,0 +1,27 @@
+{
+  "version": "0.3",
+  "build": {
+    "repository": "example/math", "revision": "before", "crate": "math",
+    "target": "synthetic", "features": [], "scope": "all", "tests": false,
+    "toolchain": "source-only"
+  },
+  "functions": {
+    "math::determinant": {"path": "math.txt", "line": 1},
+    "math::max": {"path": "math.txt", "line": 2}
+  },
+  "review": {
+    "producer": "example-review@1", "base": "common-ancestor",
+    "findings": [
+      {
+        "function": "math::determinant", "path": "math.txt", "line": 1,
+        "rule": "intended-behavior-mismatch", "witness_artifact": "determinant-before.json",
+        "message": "The zero matrix has determinant 0, but the definition returns 1."
+      },
+      {
+        "function": "math::max", "path": "math.txt", "line": 2,
+        "rule": "intended-behavior-mismatch", "witness_artifact": "max-before.json",
+        "message": "The upper bound 255 is neither input."
+      }
+    ]
+  }
+}

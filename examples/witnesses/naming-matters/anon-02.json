@@ -1,0 +1,23 @@
+{
+  "version": "0.3",
+  "subject": {
+    "repository": "pghiasia/antt-linear-algebra",
+    "revision": "e8e35b523e751548b15d43044d6eaf1bac07a6c9",
+    "path": "results/runs/claude-opus-5-5/anon-02/20261220T202232Z/round-01.antt"
+  },
+  "intent": "Dot product (sum of coordinate products), conventional definition v1",
+  "scope": "integer vectors of length 2; exact arithmetic; inspect anonymous solution.f",
+  "method": "source-evaluation",
+  "input": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "observed": 0,
+  "expected": 1
+}

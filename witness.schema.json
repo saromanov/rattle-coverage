@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Intended behavior observation (rattle-coverage 0.3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "subject", "intent", "scope", "method", "input", "observed", "expected"],
+  "properties": {
+    "version": {"const": "0.3"},
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "revision", "path"],
+      "properties": {
+        "repository": {"$ref": "#/$defs/text"},
+        "revision": {"$ref": "#/$defs/text"},
+        "path": {"$ref": "#/$defs/text"},
+        "function": {"$ref": "#/$defs/text"}
+      }
+    },
+    "intent": {"$ref": "#/$defs/text"},
+    "scope": {"$ref": "#/$defs/text"},
+    "method": {"enum": ["source-evaluation", "runtime-test"]},
+    "input": true,
+    "observed": true,
+    "expected": true
+  },
+  "$defs": {"text": {"type": "string", "minLength": 1}}
+}
