@@ -1,0 +1,26 @@
+{
+  "version": "0.3",
+  "subject": {
+    "repository": "example/buffer",
+    "revision": "after",
+    "path": "vec.txt",
+    "function": "buffer::with_capacity_u32"
+  },
+  "intent": "One allocation request for exactly 4*n bytes",
+  "scope": "Successful construction, positive n, four-byte elements, no overflow",
+  "method": "source-evaluation",
+  "input": {
+    "n": 8
+  },
+  "observed": {
+    "requests_bytes": [
+      16,
+      32
+    ]
+  },
+  "expected": {
+    "requests_bytes": [
+      32
+    ]
+  }
+}

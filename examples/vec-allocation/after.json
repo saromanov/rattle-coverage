@@ -1,0 +1,33 @@
+{
+  "version": "0.3",
+  "build": {
+    "repository": "example/buffer",
+    "revision": "after",
+    "crate": "buffer",
+    "target": "synthetic",
+    "features": [],
+    "scope": "all",
+    "tests": false,
+    "toolchain": "source-only"
+  },
+  "functions": {
+    "buffer::with_capacity_u32": {
+      "path": "vec.txt",
+      "line": 1
+    }
+  },
+  "review": {
+    "producer": "example-review@1",
+    "base": "common-ancestor",
+    "findings": [
+      {
+        "function": "buffer::with_capacity_u32",
+        "path": "vec.txt",
+        "line": 1,
+        "rule": "intended-behavior-mismatch",
+        "witness_artifact": "after-observation.json",
+        "message": "A temporary allocation increases requested bytes from 32 to 48 despite unchanged capacity."
+      }
+    ]
+  }
+}

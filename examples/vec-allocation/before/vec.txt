@@ -1,0 +1,1 @@
+with_capacity_u32(n): p = allocate(4*n); return Vec(p, length=0, capacity=n)
