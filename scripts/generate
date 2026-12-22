@@ -13,7 +13,8 @@ name=${3:-$(basename "$root")}
 [[ $name =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]] || { echo 'Specify a valid crate name' >&2; exit 2; }
 [[ ! -e $out ]] || { echo "Output already exists: $out" >&2; exit 2; }
 cd "$root"
-[[ -z $(git rev-parse --show-prefix) && -f src/main.rt ]] || { echo 'Expected a Git root with src/main.rt' >&2; exit 2; }
+prefix=$(git rev-parse --show-prefix)
+cd "$(git rev-parse --show-toplevel)"
 rev=$(git rev-parse HEAD)
 repo=$(git remote get-url origin 2>/dev/null || basename "$root")
 case "$repo" in
@@ -23,17 +24,28 @@ esac
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/srcroot" "$tmp/report"
-git archive "$rev" | tar -x -C "$tmp/srcroot"
+git archive "$rev:${prefix%/}" | tar -x -C "$tmp/srcroot"
 cd "$tmp/srcroot"
-[[ -f src/main.rt && -z $(find . -type l -print -quit) ]] || { echo 'Missing tracked main or unsupported symlink' >&2; exit 1; }
+entry=src/main.rt
+if [[ -f src/lib.rt ]]; then
+  [[ ! -e src/main.rt ]] || { echo "Ambiguous crate with both lib.rt and main.rt" >&2; exit 2; }
+  entry=src/lib.rt
+fi
+[[ -f $entry && -z $(find . -type l -print -quit) ]] || { echo 'Missing tracked main.rt or lib.rt or unsupported symlink' >&2; exit 1; }
 echo "Using committed snapshot $repo@$rev" >&2
-gawk -v crate="$name" -f "$scripts/inventory.awk" src/main.rt > "$tmp/rows"
+gawk -v crate="$name" -v dir="$prefix" -f "$scripts/inventory.awk" "$entry" > "$tmp/rows"
 tool=source-only
 target=unknown
 : > "$tmp/symbols"
 if [[ $mode == checked ]]; then
   home=${RATTLE_HOME:-$HOME/.rattle}
   tool="rattle@$(cat "$home/UPSTREAM_COMMIT") --proved --release --build-only --name $name"
+  if [[ $entry == src/lib.rt ]]; then
+    # rattle-run requires a binary. Inventory only the original library.
+    mv src/lib.rt src/main.rt
+    printf '\n#[unconfined]\nfn main() {}\n' >> src/main.rt
+    tool+=" (empty main adapter)"
+  fi
   target=x86_64-linux
   XDG_CACHE_HOME="$tmp/cache" "$home/bin/rattle-run" --proved --release --build-only --name "$name" -o "$tmp/output" . >&2
   stem=("$tmp"/cache/rattleup/*/"$name.verdict")

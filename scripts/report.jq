@@ -5,7 +5,7 @@ def require_symbol($key):
 {version:"0.2", build:{$repository,$revision,crate:$name,$target,features:[],scope:"all",tests:false,toolchain:$tool},
  functions:{}, verification:({producer:"rattle-coverage@0.2",inventory:"complete",verdict:$mode,results:{}}
  + if $mode=="checked" then {artifact:($name+".verdict")} else {} end)} |
-reduce (inputs | split("\t")) as [$id,$path,$line,$kind,$value] (.;
+reduce (inputs | split("\t")) as [$id,$path,$line,$kind,$value,$label] (.;
   ("Rattle-"+$name+"-contracts."+($id|split("::")[1:]|join("-"))) as $key |
   if $kind=="function" then
     if .functions[$id] then error("duplicate function "+$id) else . end |
@@ -15,7 +15,9 @@ reduce (inputs | split("\t")) as [$id,$path,$line,$kind,$value] (.;
       if $mode=="checked" and $value!="" then [$value] else [] end)}
   else
     require_symbol($key+"-"+$kind+"-as-written") |
-    .verification.results[$id][$kind] += [$value] |
+    (if ($label // "") != "" then require_symbol($key+"-"+$kind+"-"+$label) else . end) |
+    .verification.results[$id][$kind] += [
+      if ($label // "") != "" then $label+": "+$value else $value end] |
     if $mode=="checked" and $kind=="ensures" then
       .verification.results[$id].proved |= (["ensures"] + (. - ["ensures"]))
     else . end

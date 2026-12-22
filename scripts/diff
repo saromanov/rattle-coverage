@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Emit the full JSON diff even when the optional CI policy rejects the change.
+set -eu
+scripts=$(cd "$(dirname "$0")" && pwd)
+gate=false
+if [[ ${1:-} == --fail-on-removed-ensures ]]; then gate=true; shift; fi
+if [[ $# != 2 ]]; then
+  echo 'usage: diff [--fail-on-removed-ensures] BASE.json HEAD.json' >&2
+  exit 2
+fi
+for report in "$@"; do
+  jq -e -s '
+    def clauses: type=="array" and all(.[]; type=="string" and length>0);
+    length==1 and (.[0] |
+      (.build|type=="object") and (.functions|type=="object") and
+      (.verification==null or
+        ((.verification.results|type=="object") and
+         all(.verification.results[]; (.ensures|clauses) and (.requires|clauses) and (.proved|clauses)))))
+  ' "$report" >/dev/null || { echo "Invalid report: $report" >&2; exit 2; }
+  jq -e -f "$scripts/check.jq" "$report" >/dev/null || exit 2
+done
+result=$(jq -s -f "$scripts/diff.jq" "$@") || exit 2
+printf '%s\n' "$result"
+if $gate; then
+  if ! jq -e '.removed_functions != null' <<<"$result" >/dev/null; then
+    echo "CI policy requires two complete verification inventories" >&2
+    exit 2
+  fi
+  jq -e 'all(.changes[]; .field!="ensures" or .removed==[]) and
+         all(.removed_functions[]; .ensures==[])' <<<"$result" >/dev/null
+fi

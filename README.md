@@ -34,7 +34,8 @@ first entry in `changes` to see what the count misses.
   "function": "math::max",
   "field": "ensures",
   "removed": ["result == a || result == b"],
-  "added": []
+  "added": [],
+  "classification": "potential_regression"
 }
 ```
 
@@ -108,13 +109,46 @@ A build or mapping failure exits nonzero. Use
 declarations only. This sets the verdict to `skipped` and leaves every
 `proved` array empty.
 
-The adapter targets simple `src/main.rt` crates with one level of file
-modules, one named free function per declaration, single-line signatures
-and separate single-line contract clauses. It counts private functions,
-excludes generated code and closures, and assumes no features or tests.
-Methods, conditional compilation, macros generating items, block comments
-and complex syntax are outside its scope. The line scanner can reject or
-misread unsupported layouts. Review the inventory before relying on counts.
+### Libraries and contract changes in CI
+
+Pass the crate directory, including a subdirectory of a larger Git checkout.
+The generator reads the committed tree and retains repository-relative source
+locations. Exactly one of `src/lib.rt` and `src/main.rt` must exist. For a
+library the generator inventories the original source, then adds an empty
+entry point to a temporary copy for `rattle-run`. The report records this
+adapter in the toolchain. This supports standalone crates using the standard
+library. It does not resolve a Bazel dependency graph.
+
+```sh
+scripts/generate ../Ironwire/crates/request_line ./base
+# After committing the contract change in the project
+scripts/generate ../Ironwire/crates/request_line ./head
+scripts/diff --fail-on-removed-ensures base/report.json head/report.json > changes.json
+```
+
+Without the flag, `scripts/diff` prints the JSON comparison and allows
+removals. With the flag it still prints the diff and returns 1 for a removed
+postcondition, including one on a deleted function. Rewrites and renames can
+trigger this policy. It compares text and cannot decide logical implication.
+Exit 2 indicates a comparison or input error, including partial inventories
+under the policy. Two complete scans can check declarations without proofs.
+Only complete checked builds get proof counts.
+
+Run `tests/contracts.sh` without Rattle. For the proof integration test, run
+`tests/ironwire.sh ../Ironwire` with a local checkout containing
+[031334e](https://github.com/chtouroudev-ui/Ironwire/tree/031334e81f3176d8fe7b5959a3b8767972ce0838/crates/request_line),
+Rattle and Python jsonschema. The test removes `settled` and its proof in a
+temporary clone. Both builds retain 9/9 functions with proved postconditions,
+while `proved_postconditions` drops from 18 to 17. It checks the CI exit
+status in both directions. The original checkout stays untouched.
+
+The scanner accepts one level of file modules, one free function per
+declaration, single-line signatures and named or unnamed contract clauses
+starting on separate lines. Clauses may span lines. It skips file modules
+marked with a standalone `#[cfg(test)]`. Private functions count. Generated
+code and closures are excluded. Methods, other conditional compilation,
+item macros, nested clause braces, quoted contract strings and block comments
+are unsupported. Review the inventory before relying on counts.
 
 The adapter matches explicit declarations with generated contract names
 in the checked theorem. This is a toolchain-specific heuristic, not a

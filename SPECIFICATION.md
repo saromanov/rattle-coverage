@@ -145,7 +145,19 @@ in that diff. A missing witness never establishes a fix. See the
 
 ## Comparison boundaries
 
+The generator joins clause lines with spaces, collapses horizontal whitespace
+and records a named clause as `name: expression`. Checked named clauses also
+require their individual theorem symbol. For complete checked inventories,
+`proved_postconditions` sums the lengths of the ensures lists on rows with
+the ensures proof flag. The existing `ensures` count still counts functions.
+
 The sample diff compares matching functions and unordered clause strings.
+Each change has a classification. A removed postcondition or added
+precondition is a `potential_regression`. Other clause changes are
+`postcondition_added` or `precondition_removed`. Proof changes use
+`proof_loss` when any flag disappears and `proof_gain` otherwise.
+For two complete inventories, `removed_functions` lists absent function IDs
+and their previous postconditions. Otherwise this field is null.
 Formatting edits can appear as removal plus addition. It compares recorded
 proof flags only between checked builds. For mutations it reports only matched
 rejected-to-survived transitions under matching producer, profile and mode.
