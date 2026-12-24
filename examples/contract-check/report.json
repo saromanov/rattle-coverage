@@ -1,0 +1,1272 @@
+{
+  "version": "0.4",
+  "review": {
+    "producer": "rattle-foundation contracts.py de10aa172b86",
+    "repository": "https://github.com/rattle-foundation/rattle",
+    "base": "57318d650629bd6132e010705795f61ebf44e219",
+    "head": "af85f4ed9041bf7df397a6970f3e016a6bbbc3bd",
+    "findings": [
+      {
+        "rule": "unproved-grew",
+        "kind": "weaker",
+        "message": "std: unproved grew",
+        "path": "rattle/library/std/BUILD.bazel",
+        "line": 6,
+        "side": "head",
+        "before": "[ \"error-unproved\" , \"object-unproved\" , \"rc-object-counts-unproved\" , \"string-unproved\" , \"sync-arc-object-counts-unproved\" , ]",
+        "after": "[ \"error-unproved\" , \"object-unproved\" , \"os-unproved\" , \"process-child\" , \"process-launch\" , \"process-spawn\" , \"rc-object-counts-unproved\" , \"string-unproved\" , \"sync-arc-object-counts-unproved\" , ]"
+      },
+      {
+        "rule": "mark-added-unconfined",
+        "kind": "weaker",
+        "message": "kill: mark added #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 139,
+        "side": "head",
+        "function": "std::process::child::kill",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "mark-added-unconfined",
+        "kind": "weaker",
+        "message": "wait: mark added #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 154,
+        "side": "head",
+        "function": "std::process::child::wait",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "mark-added-unconfined",
+        "kind": "weaker",
+        "message": "try_wait: mark added #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 172,
+        "side": "head",
+        "function": "std::process::child::try_wait",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "mark-added-unconfined",
+        "kind": "weaker",
+        "message": "wait_with_output: mark added #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 190,
+        "side": "head",
+        "function": "std::process::child::wait_with_output",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "mark-added-unconfined",
+        "kind": "weaker",
+        "message": "start: mark added #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 291,
+        "side": "head",
+        "function": "std::process::spawn::start",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "requires-added",
+        "kind": "weaker",
+        "message": "field_lines: requires added",
+        "path": "stack/http/src/head.rt",
+        "line": 331,
+        "side": "head",
+        "function": "http::head::field_lines",
+        "after": "2 ≤ at"
+      },
+      {
+        "rule": "requires-added",
+        "kind": "weaker",
+        "message": "field_lines: requires added",
+        "path": "stack/http/src/head.rt",
+        "line": 331,
+        "side": "head",
+        "function": "http::head::field_lines",
+        "after": "get_elem ? text . now ( at - 2 ) ≡ Some 13"
+      },
+      {
+        "rule": "requires-added",
+        "kind": "weaker",
+        "message": "field_lines: requires added",
+        "path": "stack/http/src/head.rt",
+        "line": 331,
+        "side": "head",
+        "function": "http::head::field_lines",
+        "after": "get_elem ? text . now ( at - 1 ) ≡ Some 10"
+      },
+      {
+        "rule": "spec-definition-changed",
+        "kind": "unknown",
+        "message": "error_needs: spec definition changed",
+        "path": "rattle/compiler/typeck/specs/Ids.antt",
+        "line": 88,
+        "side": "head",
+        "before": "ty) = ty.index + 1 error_needs (Error.WrongOperand ty) = ty.index + 1",
+        "after": "ty) = ty.index + 1 error_needs (Error.DynSkipsNth ty) = ty.index + 1 error_needs (Error.DynSkipsNthBack ty) = ty.index + 1 error_needs (Error.WrongOperand ty) = ty.index + 1"
+      },
+      {
+        "rule": "target-removed",
+        "kind": "unknown",
+        "message": "commands_refused: target removed (program_test)",
+        "path": "rattle/library/std/tests/system/commands_refused/BUILD.bazel",
+        "line": 6,
+        "side": "base",
+        "before": "program_test \"commands_refused\""
+      },
+      {
+        "rule": "spec-definition-changed",
+        "kind": "note",
+        "message": "allowances: spec definition changed",
+        "path": "rattle/compiler/cli/specs/Allows.antt",
+        "line": 13,
+        "side": "head",
+        "before": "\"newfstatat\", \"openat\", \"read\", \"statx\", \"unlinkat\" ]), (\"disk::write\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_chunks\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_each\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_each_and_tail\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_executable\", calls_named [ \"close\", \"fstat\", \"newfstatat\", \"openat\", \"pwrite64\", \"read\", \"renameat2\", \"statx\", \"unlinkat\" ]), (\"disk::write_interface\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_layouts\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_object\", unrestricted), (\"disk::write_with_limits\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_with_tail\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"exports::impl-Export::open\", calls_named [ \"close\", \"fstat\", \"openat\", \"pread64\", \"read\", \"statx\" ]), (\"exports::finish\", calls_named [ \"close\", \"openat\", \"pread64\" ]), (\"exports::impl-Listed::read_pieces\", calls_named [ \"close\", \"openat\", \"pread64\" ]), (\"exports::read_all\", calls_named [ \"close\", \"fstat\", \"openat\", \"read\" ]), (\"exports::read_chosen\", calls_named [ \"close\", \"openat\", \"pread64\" ]), (\"exports::read_directory\", calls_named [ \"close\", \"fstat\", \"openat\", \"pread64\", \"statx\" ]), (\"exports::read_whole\", calls_named [ \"close\", \"fstat\", \"openat\", \"read\" ]), (\"exports::write\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"finish\", calls_named [ \"write\" ]), (\"header::Kind::impl-Clone::clone\", no_more), (\"queries::answer\", calls_named [ \"readlink\" ]), (\"queries::compiler_path\",",
+        "after": "\"newfstatat\", \"openat\", \"read\", \"statx\", \"unlinkat\" ]), (\"disk::warn\", calls_named [ \"write\" ]), (\"disk::write\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_chunks\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_each\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_each_and_tail\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_executable\", calls_named [ \"close\", \"fstat\", \"newfstatat\", \"openat\", \"pwrite64\", \"read\", \"renameat2\", \"statx\", \"unlinkat\" ]), (\"disk::write_interface\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_layouts\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_object\", unrestricted), (\"disk::write_with_limits\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"disk::write_with_tail\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"exports::impl-Export::open\", calls_named [ \"close\", \"fstat\", \"openat\", \"pread64\", \"read\", \"statx\" ]), (\"exports::finish\", calls_named [ \"close\", \"openat\", \"pread64\" ]), (\"exports::impl-Listed::read_pieces\", calls_named [ \"close\", \"openat\", \"pread64\" ]), (\"exports::read_all\", calls_named [ \"close\", \"fstat\", \"openat\", \"read\" ]), (\"exports::read_chosen\", calls_named [ \"close\", \"openat\", \"pread64\" ]), (\"exports::read_directory\", calls_named [ \"close\", \"fstat\", \"openat\", \"pread64\", \"statx\" ]), (\"exports::read_whole\", calls_named [ \"close\", \"fstat\", \"openat\", \"read\" ]), (\"exports::write\", calls_named [ \"close\", \"openat\", \"write\" ]), (\"finish\", calls_named [ \"write\" ]), (\"header::Kind::impl-Clone::clone\", no_more), (\"lints::report\", calls_named [ \"write\" ]), (\"queries::answer\", calls_named [ \"readlink\" ]), (\"queries::compiler_path\","
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "warn: function added with #[unconfined]",
+        "path": "rattle/compiler/cli/src/disk.rt",
+        "line": 486,
+        "side": "head",
+        "function": "cli::disk::warn",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "report: function added with #[unconfined]",
+        "path": "rattle/compiler/cli/src/lints.rt",
+        "line": 44,
+        "side": "head",
+        "function": "cli::lints::report",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "target-added-with-proved-false",
+        "kind": "note",
+        "message": "py_kernel: target added with proved = False",
+        "path": "rattle/examples/python/BUILD.bazel",
+        "line": 5,
+        "side": "head",
+        "after": "proved = False"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "fork: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 49,
+        "side": "head",
+        "function": "std::os::unproved::fork",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "fork: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 50,
+        "side": "head",
+        "function": "std::os::unproved::fork",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "execve: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 59,
+        "side": "head",
+        "function": "std::os::unproved::execve",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "execve: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 60,
+        "side": "head",
+        "function": "std::os::unproved::execve",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "wait4: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 69,
+        "side": "head",
+        "function": "std::os::unproved::wait4",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "wait4: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 70,
+        "side": "head",
+        "function": "std::os::unproved::wait4",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "kill: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 79,
+        "side": "head",
+        "function": "std::os::unproved::kill",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "kill: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 80,
+        "side": "head",
+        "function": "std::os::unproved::kill",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "set_signal_action: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 89,
+        "side": "head",
+        "function": "std::os::unproved::set_signal_action",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "set_signal_action: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 90,
+        "side": "head",
+        "function": "std::os::unproved::set_signal_action",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "set_signal_mask: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 99,
+        "side": "head",
+        "function": "std::os::unproved::set_signal_mask",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "set_signal_mask: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.rt",
+        "line": 100,
+        "side": "head",
+        "function": "std::os::unproved::set_signal_mask",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "fork: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 8,
+        "side": "head",
+        "function": "std::os::unproved.windows::fork",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "fork: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 9,
+        "side": "head",
+        "function": "std::os::unproved.windows::fork",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "execve: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 16,
+        "side": "head",
+        "function": "std::os::unproved.windows::execve",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "execve: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 17,
+        "side": "head",
+        "function": "std::os::unproved.windows::execve",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "wait4: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 24,
+        "side": "head",
+        "function": "std::os::unproved.windows::wait4",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "wait4: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 25,
+        "side": "head",
+        "function": "std::os::unproved.windows::wait4",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "kill: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 32,
+        "side": "head",
+        "function": "std::os::unproved.windows::kill",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "kill: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 33,
+        "side": "head",
+        "function": "std::os::unproved.windows::kill",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "set_signal_action: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 40,
+        "side": "head",
+        "function": "std::os::unproved.windows::set_signal_action",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "set_signal_action: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 41,
+        "side": "head",
+        "function": "std::os::unproved.windows::set_signal_action",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "set_signal_mask: function added with #[partial]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 48,
+        "side": "head",
+        "function": "std::os::unproved.windows::set_signal_mask",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "set_signal_mask: function added with #[unconfined]",
+        "path": "rattle/library/std/src/os/unproved.windows.rt",
+        "line": 49,
+        "side": "head",
+        "function": "std::os::unproved.windows::set_signal_mask",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "from_raw: function added with #[partial]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 39,
+        "side": "head",
+        "function": "std::process::child::from_raw",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "from_raw: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 40,
+        "side": "head",
+        "function": "std::process::child::from_raw",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "from_raw: function added with #[partial]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 47,
+        "side": "head",
+        "function": "std::process::child::from_raw",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "from_raw: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 48,
+        "side": "head",
+        "function": "std::process::child::from_raw",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "from_raw: function added with #[partial]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 55,
+        "side": "head",
+        "function": "std::process::child::from_raw",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "from_raw: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 56,
+        "side": "head",
+        "function": "std::process::child::from_raw",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "write: function added with #[partial]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 63,
+        "side": "head",
+        "function": "std::process::child::write",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "write: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 64,
+        "side": "head",
+        "function": "std::process::child::write",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "flush: function added with #[partial]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 69,
+        "side": "head",
+        "function": "std::process::child::flush",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "flush: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 70,
+        "side": "head",
+        "function": "std::process::child::flush",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "read: function added with #[partial]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 77,
+        "side": "head",
+        "function": "std::process::child::read",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "read: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 78,
+        "side": "head",
+        "function": "std::process::child::read",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "read: function added with #[partial]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 85,
+        "side": "head",
+        "function": "std::process::child::read",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "read: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 86,
+        "side": "head",
+        "function": "std::process::child::read",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "read_both: function added with #[partial]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 200,
+        "side": "head",
+        "function": "std::process::child::read_both",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "read_both: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 201,
+        "side": "head",
+        "function": "std::process::child::read_both",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "read_some: function added with #[partial]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 265,
+        "side": "head",
+        "function": "std::process::child::read_some",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "read_some: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/child.rt",
+        "line": 266,
+        "side": "head",
+        "function": "std::process::child::read_some",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "spawn: function added with #[partial]",
+        "path": "rattle/library/std/src/process/launch.rt",
+        "line": 24,
+        "side": "head",
+        "function": "std::process::launch::spawn",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "spawn: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/launch.rt",
+        "line": 25,
+        "side": "head",
+        "function": "std::process::launch::spawn",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "output: function added with #[partial]",
+        "path": "rattle/library/std/src/process/launch.rt",
+        "line": 36,
+        "side": "head",
+        "function": "std::process::launch::output",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "output: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/launch.rt",
+        "line": 37,
+        "side": "head",
+        "function": "std::process::launch::output",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "status: function added with #[partial]",
+        "path": "rattle/library/std/src/process/launch.rt",
+        "line": 44,
+        "side": "head",
+        "function": "std::process::launch::status",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "status: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/launch.rt",
+        "line": 45,
+        "side": "head",
+        "function": "std::process::launch::status",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "push_all: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 52,
+        "side": "head",
+        "function": "std::process::spawn::push_all",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "set: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 102,
+        "side": "head",
+        "function": "std::process::spawn::set",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "environment_of: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 131,
+        "side": "head",
+        "function": "std::process::spawn::environment_of",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "path_of: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 163,
+        "side": "head",
+        "function": "std::process::spawn::path_of",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "add_candidates: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 177,
+        "side": "head",
+        "function": "std::process::spawn::add_candidates",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "add_candidate: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 202,
+        "side": "head",
+        "function": "std::process::spawn::add_candidate",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "add_string: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 214,
+        "side": "head",
+        "function": "std::process::spawn::add_string",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "table_of: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 223,
+        "side": "head",
+        "function": "std::process::spawn::table_of",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "make_pipe: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 237,
+        "side": "head",
+        "function": "std::process::spawn::make_pipe",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "make_pipe: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 238,
+        "side": "head",
+        "function": "std::process::spawn::make_pipe",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "above_two: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 250,
+        "side": "head",
+        "function": "std::process::spawn::above_two",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "above_two: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 251,
+        "side": "head",
+        "function": "std::process::spawn::above_two",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "stream_for: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 267,
+        "side": "head",
+        "function": "std::process::spawn::stream_for",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "stream_for: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 268,
+        "side": "head",
+        "function": "std::process::spawn::stream_for",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "take_writer: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 406,
+        "side": "head",
+        "function": "std::process::spawn::take_writer",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "take_writer: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 407,
+        "side": "head",
+        "function": "std::process::spawn::take_writer",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "take_output: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 415,
+        "side": "head",
+        "function": "std::process::spawn::take_output",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "take_output: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 416,
+        "side": "head",
+        "function": "std::process::spawn::take_output",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "take_errors: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 424,
+        "side": "head",
+        "function": "std::process::spawn::take_errors",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "take_errors: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 425,
+        "side": "head",
+        "function": "std::process::spawn::take_errors",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "read_failure: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 434,
+        "side": "head",
+        "function": "std::process::spawn::read_failure",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "read_failure: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 435,
+        "side": "head",
+        "function": "std::process::spawn::read_failure",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "wait_for: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 463,
+        "side": "head",
+        "function": "std::process::spawn::wait_for",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "wait_for: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 464,
+        "side": "head",
+        "function": "std::process::spawn::wait_for",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "fail: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 483,
+        "side": "head",
+        "function": "std::process::spawn::fail",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "fail: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 484,
+        "side": "head",
+        "function": "std::process::spawn::fail",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "run_child: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 493,
+        "side": "head",
+        "function": "std::process::spawn::run_child",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "run_child: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.rt",
+        "line": 494,
+        "side": "head",
+        "function": "std::process::spawn::run_child",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "start: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.windows.rt",
+        "line": 13,
+        "side": "head",
+        "function": "std::process::spawn.windows::start",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "start: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.windows.rt",
+        "line": 14,
+        "side": "head",
+        "function": "std::process::spawn.windows::start",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "function-added-with-partial",
+        "kind": "note",
+        "message": "wait_for: function added with #[partial]",
+        "path": "rattle/library/std/src/process/spawn.windows.rt",
+        "line": 19,
+        "side": "head",
+        "function": "std::process::spawn.windows::wait_for",
+        "after": "#[partial]"
+      },
+      {
+        "rule": "function-added-with-unconfined",
+        "kind": "note",
+        "message": "wait_for: function added with #[unconfined]",
+        "path": "rattle/library/std/src/process/spawn.windows.rt",
+        "line": 20,
+        "side": "head",
+        "function": "std::process::spawn.windows::wait_for",
+        "after": "#[unconfined]"
+      },
+      {
+        "rule": "target-added-with-proved-false",
+        "kind": "note",
+        "message": "process: target added with proved = False",
+        "path": "rattle/library/std/tests/system/process/BUILD.bazel",
+        "line": 8,
+        "side": "head",
+        "after": "proved = False"
+      },
+      {
+        "rule": "target-added-with-proved-false",
+        "kind": "note",
+        "message": "process_fds: target added with proved = False",
+        "path": "rattle/library/std/tests/system/process_fds/BUILD.bazel",
+        "line": 8,
+        "side": "head",
+        "after": "proved = False"
+      },
+      {
+        "rule": "target-added-with-proved-false",
+        "kind": "note",
+        "message": "dyn_default_nth: target added with proved = False",
+        "path": "rattle/tests/dialect/dyn_default_nth/BUILD.bazel",
+        "line": 7,
+        "side": "head",
+        "after": "proved = False"
+      },
+      {
+        "rule": "target-added-with-proved-false",
+        "kind": "note",
+        "message": "dyn_nth_not_refused: target added with proved = False",
+        "path": "rattle/tests/dialect/dyn_nth_not_refused/BUILD.bazel",
+        "line": 7,
+        "side": "head",
+        "after": "proved = False"
+      },
+      {
+        "rule": "target-added-with-proved-false",
+        "kind": "note",
+        "message": "pointer_cast_targets: target added with proved = False",
+        "path": "rattle/tests/dialect/pointer_cast_targets/BUILD.bazel",
+        "line": 7,
+        "side": "head",
+        "after": "proved = False"
+      },
+      {
+        "rule": "target-added-with-proved-false",
+        "kind": "note",
+        "message": "unproved: target added with proved = False",
+        "path": "rattle/tests/language/reference/functions/unproved/BUILD.bazel",
+        "line": 6,
+        "side": "head",
+        "after": "proved = False"
+      },
+      {
+        "rule": "target-added-with-proved-false",
+        "kind": "note",
+        "message": "unsafe: target added with proved = False",
+        "path": "rattle/tests/language/reference/unsafe/BUILD.bazel",
+        "line": 6,
+        "side": "head",
+        "after": "proved = False"
+      },
+      {
+        "rule": "target-added-with-proved-false",
+        "kind": "note",
+        "message": "outside_calls: target added with proved = False",
+        "path": "rattle/tests/unproved/outside_calls/BUILD.bazel",
+        "line": 7,
+        "side": "head",
+        "after": "proved = False"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "tests_after_all_match: 1 function with 1 clauses added",
+        "path": "rattle/compiler/elaborate/src/walk/matches.rt",
+        "line": 256,
+        "side": "head",
+        "function": "elaborate::walk::matches::tests_after_all_match"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "reference_trait_member: 1 function with 5 clauses added",
+        "path": "rattle/compiler/resolve/src/body/value.rt",
+        "line": 164,
+        "side": "head",
+        "function": "resolve::body::value::reference_trait_member"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "own_skipped: 1 function with 1 clauses added",
+        "path": "rattle/compiler/traits/src/mixing.rt",
+        "line": 189,
+        "side": "head",
+        "function": "traits::mixing::own_skipped"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "check_own_skipped: 1 function with 2 clauses added",
+        "path": "rattle/compiler/typeck/src/checker/goals/named_impls.rt",
+        "line": 307,
+        "side": "head",
+        "function": "typeck::checker::goals::named_impls::check_own_skipped"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "keep_name_as_pointer: 1 function with 2 clauses added",
+        "path": "rattle/compiler/typeck/src/checker/operators.rt",
+        "line": 565,
+        "side": "head",
+        "function": "typeck::checker::operators::keep_name_as_pointer"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "rattle/tests/language/reference/borrowing/proved/src/main.rt: 4 functions with 7 clauses added",
+        "path": "rattle/tests/language/reference/borrowing/proved/src/main.rt",
+        "line": 8,
+        "side": "head"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "run: 1 function with 1 clauses added",
+        "path": "rattle/tests/language/reference/closures/proved/src/main.rt",
+        "line": 16,
+        "side": "head",
+        "function": "proved::run"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "rattle/tests/language/reference/functions/proved/src/main.rt: 4 functions with 7 clauses added",
+        "path": "rattle/tests/language/reference/functions/proved/src/main.rt",
+        "line": 8,
+        "side": "head"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "half: 1 function with 2 clauses added",
+        "path": "rattle/tests/language/reference/functions/unproved/main.rt",
+        "line": 8,
+        "side": "head",
+        "function": "::rattle::tests::language::reference::functions::unproved::half"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "rattle/tests/language/reference/integers/proved/src/main.rt: 9 functions with 11 clauses added",
+        "path": "rattle/tests/language/reference/integers/proved/src/main.rt",
+        "line": 9,
+        "side": "head"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "rattle/tests/language/reference/loops/proved/src/main.rt: 3 functions with 4 clauses added",
+        "path": "rattle/tests/language/reference/loops/proved/src/main.rt",
+        "line": 8,
+        "side": "head"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "rattle/tests/language/reference/structs/proved/src/main.rt: 3 functions with 4 clauses added",
+        "path": "rattle/tests/language/reference/structs/proved/src/main.rt",
+        "line": 14,
+        "side": "head"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "roll: 1 function with 2 clauses added",
+        "path": "rattle/tests/language/reference/traits/proved/src/main.rt",
+        "line": 8,
+        "side": "head",
+        "function": "proved::roll"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "rattle/tests/language/reference/unsafe/proved/src/main.rt: 2 functions with 4 clauses added",
+        "path": "rattle/tests/language/reference/unsafe/proved/src/main.rt",
+        "line": 8,
+        "side": "head"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "rattle/tests/language/reference/vectors/proved/src/main.rt: 2 functions with 2 clauses added",
+        "path": "rattle/tests/language/reference/vectors/proved/src/main.rt",
+        "line": 8,
+        "side": "head"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "mark_up_to_lifetimes: 1 function with 1 clauses added",
+        "path": "rattle/third_party/rust/compiler/traits/src/check/constrained.rt",
+        "line": 130,
+        "side": "head",
+        "function": "traits::check::constrained::mark_up_to_lifetimes"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "stack/http/chunked/src/chunked.rt: 8 functions with 15 clauses added",
+        "path": "stack/http/chunked/src/chunked.rt",
+        "line": 31,
+        "side": "head"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "stack/http/framing/src/framing.rt: 10 functions with 16 clauses added",
+        "path": "stack/http/framing/src/framing.rt",
+        "line": 30,
+        "side": "head"
+      },
+      {
+        "rule": "ensures-added",
+        "kind": "added",
+        "message": "byte_at: ensures added",
+        "path": "stack/http/src/head.rt",
+        "line": 218,
+        "side": "head",
+        "function": "http::head::byte_at",
+        "after": "result ≡ true → get_elem ? text . now at ≡ Some want"
+      },
+      {
+        "rule": "ensures-added",
+        "kind": "added",
+        "message": "crlf_at: ensures added",
+        "path": "stack/http/src/head.rt",
+        "line": 228,
+        "side": "head",
+        "function": "http::head::crlf_at",
+        "after": "result ≡ true → get_elem ? text . now at ≡ Some 13"
+      },
+      {
+        "rule": "ensures-added",
+        "kind": "added",
+        "message": "crlf_at: ensures added",
+        "path": "stack/http/src/head.rt",
+        "line": 228,
+        "side": "head",
+        "function": "http::head::crlf_at",
+        "after": "result ≡ true → get_elem ? text . now ( at + 1 ) ≡ Some 10"
+      },
+      {
+        "rule": "ensures-added",
+        "kind": "added",
+        "message": "field_line: ensures added",
+        "path": "stack/http/src/head.rt",
+        "line": 311,
+        "side": "head",
+        "function": "http::head::field_line",
+        "after": "p : _ → result ≡ Some p → 2 ≤ p . 1"
+      },
+      {
+        "rule": "ensures-added",
+        "kind": "added",
+        "message": "field_line: ensures added",
+        "path": "stack/http/src/head.rt",
+        "line": 311,
+        "side": "head",
+        "function": "http::head::field_line",
+        "after": "p : _ → result ≡ Some p → get_elem ? text . now ( p . 1 - 2 ) ≡ Some 13"
+      },
+      {
+        "rule": "ensures-added",
+        "kind": "added",
+        "message": "field_line: ensures added",
+        "path": "stack/http/src/head.rt",
+        "line": 311,
+        "side": "head",
+        "function": "http::head::field_line",
+        "after": "p : _ → result ≡ Some p → get_elem ? text . now ( p . 1 - 1 ) ≡ Some 10"
+      },
+      {
+        "rule": "ensures-added",
+        "kind": "added",
+        "message": "field_lines: ensures added",
+        "path": "stack/http/src/head.rt",
+        "line": 334,
+        "side": "head",
+        "function": "http::head::field_lines",
+        "after": "result ≡ Some used → used : _ → EndsAt text . now used"
+      },
+      {
+        "rule": "contracts-added",
+        "kind": "added",
+        "message": "stack/http/src/head.rt: 4 functions with 7 clauses added",
+        "path": "stack/http/src/head.rt",
+        "line": 582,
+        "side": "head"
+      },
+      {
+        "rule": "ensures-added",
+        "kind": "added",
+        "message": "read: ensures added",
+        "path": "stack/http/src/head.rt",
+        "line": 664,
+        "side": "head",
+        "function": "http::head::read",
+        "after": "r : _ → result ≡ Some r → EndsAt text . now r . used"
+      }
+    ]
+  }
+}
