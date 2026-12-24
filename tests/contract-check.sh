@@ -11,6 +11,9 @@ jq -e '(has("build") or has("functions") | not) and (.review.findings
   | length==130 and ([.[]|select(.side=="base")]|length)==1
   and ([.[]|select(has("function")|not)]|length)==23
   and (group_by(.kind)|map({(.[0].kind): length})|add)=={"added":27,"note":92,"unknown":2,"weaker":9})' "$report" >/dev/null
+# 112 findings have an identity of their own, the other 18 share theirs.
+jq -e '.review.findings | group_by([.rule, .function // .path, .clause]) | map(length)
+  | (map(select(.==1))|add)==112 and (map(select(.>1))|add)==18' "$report" >/dev/null
 # The same report twice: nothing is new, nothing is resolved.
 jq -se -f scripts/diff.jq "$report" "$report" |
   jq -e '.review|.new_findings==[] and .resolved_findings==[]' >/dev/null
