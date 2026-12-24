@@ -29,8 +29,11 @@ The second also adds the owner-preservation condition.
 ### rattle-foundation/rattle
 
 [report.json](examples/contract-check/report.json) includes excerpts of contracts
-and build files of [rattle-foundation/rattle at v0.1.0-preview.2](https://github.com/rattle-foundation/rattle/tree/v0.1.0-preview.2)
-under its [Apache-2.0 license](https://github.com/rattle-foundation/rattle/blob/v0.1.0-preview.2/LICENSE).
+and build files of rattle-foundation/rattle at two releases:
+[v0.1.0-preview.1](https://github.com/rattle-foundation/rattle/tree/v0.1.0-preview.1) (what was there before)
+and [v0.1.0-preview.2](https://github.com/rattle-foundation/rattle/tree/v0.1.0-preview.2).
+Both are under the Apache-2.0 license ([preview.1](https://github.com/rattle-foundation/rattle/blob/v0.1.0-preview.1/LICENSE),
+[preview.2](https://github.com/rattle-foundation/rattle/blob/v0.1.0-preview.2/LICENSE)).
 Long excerpts are shortened.
 
 ## Naming Matters observations

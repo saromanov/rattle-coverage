@@ -77,6 +77,10 @@ The diff reports one resolved finding and no new findings. Proof counts
 remain unavailable. Run `tests/review.sh` with Bash, jq and Python jsonschema
 to check the example, review-only reports, finding identity and multiset counts.
 
+The [contract check example](examples/contract-check/README.md) is a real
+review-only report: 130 findings between two releases of a compiler. Run
+`tests/contract-check.sh` with the same tools to check it.
+
 A review finding requires `rule`, `message`, `path`, `line` and `side`
 (`base` or `head`). Optional display metadata includes `kind` (`weaker`,
 `unknown`, `note` or `added`), nonempty `before` and `after` excerpts and
