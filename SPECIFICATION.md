@@ -71,6 +71,44 @@ compile failures reported separately. A surviving deleted postcondition may
 still matter to external callers. Weakening a precondition can make the
 implementation harder to prove. Preserve the operator and actual edit.
 
+### Mutation triage and proof follow-up (v0.3)
+
+Both mutation sections accept optional per-mutant `triage` and
+`proof_followup` objects. Versions 0.1 and 0.2 reject these fields.
+Keep the original `outcome` unchanged. The diff ignores both objects
+when matching transitions. Neither changes verification counts.
+
+`triage.classification` records a reviewer's assessment.
+
+| Value | Meaning |
+| --- | --- |
+| `intended` | The behavior is deliberately outside the stated guarantee. |
+| `equivalent` | Review found no observable difference in scope. This is not a proof of equivalence. |
+| `specification_gap` | The reviewer identified a missing intended guarantee. |
+| `needs_review` | Review has started but the decision is pending. |
+
+Omit triage for an unreviewed mutation. Optional `reason` and `comment`
+are nonempty strings. Producers may use their own reason codes, including
+`same_result`, `unreachable_code` and `outside_stated_claim`. Do not carry
+labels forward on a run-local ID alone.
+
+Only an original `rejected` outcome can have a `proof_followup`. Record
+the checker name and version in `checker`, an evidence reference relative
+to the bundle in `artifact`, and exactly one `result` below.
+
+| Result | Evidence needed |
+| --- | --- |
+| `inconclusive` | A follow-up was attempted but did not settle the question. |
+| `contract_violation` | A validated counterexample satisfying the preconditions and violating the contract, or a checked proof of violation. |
+| `verified_after_repair` | A checked verdict for the same mutant with only proof changes. Keep the specification, assumptions and build scope fixed. |
+
+Omission means no follow-up reported. A failed proof or a failed repair alone
+cannot establish a violation. If the contract itself was mutated, hold that
+mutated contract fixed for the follow-up. The schema validates the presence
+of references, not the contents of the evidence. Report rejection rates as
+sensitivity to the original checks, never as the fraction of defects ruled
+out by the specification. See the [examples](examples/triage/README.md).
+
 **Review.** Attach diff-based observations to the exact base revision.
 An adapter for rattle-review could emit this section alone. Source edits are
 review prompts. Semantic implication requires independent evidence.

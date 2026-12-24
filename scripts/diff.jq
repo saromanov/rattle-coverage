@@ -32,7 +32,7 @@ def transitions($x;$y):
     {mode:$y.mode, rejected_to_survived:[
       $y.mutants | to_entries[] | .key as $k | $x.mutants[$k] as $old |
       select(.value.outcome=="survived" and $old.outcome=="rejected" and
-        (.value|del(.outcome,.artifact)) == ($old|del(.outcome,.artifact))) | $k
+        (.value|del(.outcome,.artifact,.triage,.proof_followup)) == ($old|del(.outcome,.artifact,.triage,.proof_followup))) | $k
     ]} end;
 # A textual change cannot establish logical weakening or strengthening.
 def classify:

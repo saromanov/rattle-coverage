@@ -1,0 +1,43 @@
+{
+  "version": "0.3",
+  "build": {
+    "repository": "example/filter",
+    "revision": "base-demo",
+    "crate": "filter",
+    "target": "x86_64-unknown-linux-gnu",
+    "features": [],
+    "scope": "public",
+    "tests": false,
+    "toolchain": "rattle-demo"
+  },
+  "functions": {
+    "filter::main": {
+      "path": "src/main.rt",
+      "line": 1
+    }
+  },
+  "implementation": {
+    "producer": "example-mutator@1",
+    "profile": "wrapper-v1",
+    "mode": "checked",
+    "control": "passed",
+    "extent": "full",
+    "mutants": {
+      "filter::main/eof/status": {
+        "function": "filter::main",
+        "operator": "exit_status",
+        "change": "Return status 2 on clean EOF",
+        "outcome": "rejected",
+        "proof_followup": {
+          "result": "verified_after_repair",
+          "checker": "example-checker@1",
+          "artifact": "demo/repaired.verdict"
+        },
+        "triage": {
+          "classification": "specification_gap",
+          "reason": "missing_postcondition"
+        }
+      }
+    }
+  }
+}

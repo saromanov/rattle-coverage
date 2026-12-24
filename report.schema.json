@@ -73,7 +73,10 @@
   }}}}}},
   "allOf":[{
     "if":{"properties":{"version":{"enum":["0.1","0.2"]}}},
-    "then":{"properties":{"review":{"properties":{"findings":{"items":{
+    "then":{"properties":{
+      "implementation":{"$ref":"#/$defs/legacy_run"},
+      "contract":{"$ref":"#/$defs/legacy_run"},
+      "review":{"properties":{"findings":{"items":{
       "properties":{"witness_artifact":false}
     }}}}}}
   }],
@@ -89,6 +92,40 @@
       "if":{"properties":{"proved":{"contains":{"const":"ensures"}}}},
       "then":{"properties":{"ensures":{"minItems":1}}}
     },
+    "triage":{
+      "type":"object","additionalProperties":false,"required":["classification"],
+      "properties":{
+        "classification":{"enum":["intended","equivalent","specification_gap","needs_review"]},
+        "reason":{"$ref":"#/$defs/text"},
+        "comment":{"$ref":"#/$defs/text"}
+      }
+    },
+    "proof_followup":{
+      "type":"object","additionalProperties":false,
+      "required":["result","checker","artifact"],
+      "properties":{
+        "result":{"enum":["inconclusive","contract_violation","verified_after_repair"]},
+        "checker":{"$ref":"#/$defs/text"},
+        "artifact":{"$ref":"#/$defs/text"}
+      }
+    },
+    "mutant":{
+      "type":"object","additionalProperties":false,"required":["function","operator","change","outcome"],
+      "properties":{
+        "function":{"$ref":"#/$defs/text"},"operator":{"$ref":"#/$defs/text"},
+        "change":{"$ref":"#/$defs/text"},"artifact":{"$ref":"#/$defs/text"},
+        "outcome":{"enum":["rejected","survived","compile_error","timeout","error","skipped"]},
+        "triage":{"$ref":"#/$defs/triage"},
+        "proof_followup":{"$ref":"#/$defs/proof_followup"}
+      },
+      "if":{"required":["proof_followup"]},
+      "then":{"properties":{"outcome":{"const":"rejected"}}}
+    },
+    "legacy_run":{
+      "properties":{"mutants":{"additionalProperties":{
+        "properties":{"triage":false,"proof_followup":false}
+      }}}
+    },
     "run":{
       "type":"object","additionalProperties":false,
       "required":["producer","profile","mode","control","extent","mutants"],
@@ -97,14 +134,7 @@
         "mode":{"enum":["trial","checked"]},
         "control":{"enum":["passed","failed","unknown"]},
         "extent":{"enum":["full","incremental","partial"]},
-        "mutants":{"type":"object","propertyNames":{"$ref":"#/$defs/text"},"additionalProperties":{
-          "type":"object","additionalProperties":false,"required":["function","operator","change","outcome"],
-          "properties":{
-            "function":{"$ref":"#/$defs/text"},"operator":{"$ref":"#/$defs/text"},
-            "change":{"$ref":"#/$defs/text"},"artifact":{"$ref":"#/$defs/text"},
-            "outcome":{"enum":["rejected","survived","compile_error","timeout","error","skipped"]}
-          }
-        }}
+        "mutants":{"type":"object","propertyNames":{"$ref":"#/$defs/text"},"additionalProperties":{"$ref":"#/$defs/mutant"}}
       }
     }
   }

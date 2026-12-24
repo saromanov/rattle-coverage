@@ -1,0 +1,74 @@
+{
+  "version": "0.3",
+  "build": {
+    "repository": "example/math",
+    "revision": "base-demo",
+    "crate": "math",
+    "target": "x86_64-unknown-linux-gnu",
+    "features": [],
+    "scope": "public",
+    "tests": false,
+    "toolchain": "rattle-demo"
+  },
+  "functions": {
+    "math::max": {
+      "path": "src/lib.rt",
+      "line": 8
+    },
+    "math::parse": {
+      "path": "src/lib.rt",
+      "line": 20
+    }
+  },
+  "verification": {
+    "producer": "example-exporter@1",
+    "inventory": "complete",
+    "verdict": "checked",
+    "artifact": "base-demo/verdict",
+    "axioms": [],
+    "assumptions": [],
+    "exclusions": [],
+    "results": {
+      "math::max": {
+        "requires": [],
+        "ensures": [
+          "result >= a",
+          "result >= b",
+          "result == a || result == b"
+        ],
+        "proved": [
+          "ensures",
+          "total"
+        ]
+      },
+      "math::parse": {
+        "requires": [],
+        "ensures": [],
+        "proved": []
+      }
+    }
+  },
+  "implementation": {
+    "producer": "example-mutator@1",
+    "profile": "constants-v1",
+    "mode": "trial",
+    "control": "passed",
+    "extent": "full",
+    "mutants": {
+      "math::max/body/max-int": {
+        "function": "math::max",
+        "operator": "constant",
+        "change": "Always return the largest integer",
+        "outcome": "rejected",
+        "proof_followup": {
+          "result": "contract_violation",
+          "checker": "example-checker@1",
+          "artifact": "demo/counterexample.json"
+        },
+        "triage": {
+          "classification": "needs_review"
+        }
+      }
+    }
+  }
+}

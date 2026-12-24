@@ -12,6 +12,8 @@ This project proposes a shared JSON format for comparing Rattle builds in CI.
 
 [Explore the v0.3 source census prototype](drafts/v0.3/README.md) for the contract-census importer, reproduction steps and limitations.
 
+[Mutation triage in v0.3](examples/triage/README.md) records reviewer labels and follow-up checks separately from the original outcome.
+
 ## Try the example
 
 You only need Git and `jq` for this walkthrough. On Ubuntu or Debian, install
