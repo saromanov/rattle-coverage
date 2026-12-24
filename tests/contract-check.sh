@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 report=examples/contract-check/report.json
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+python3 -m jsonschema -i "$report" report.schema.json
 jq -e -f scripts/check.jq "$report" >/dev/null
 jq -e '(has("build") or has("functions") | not) and (.review.findings
   | length==130 and ([.[]|select(.side=="base")]|length)==1
