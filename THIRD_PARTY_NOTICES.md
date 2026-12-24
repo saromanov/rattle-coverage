@@ -26,6 +26,13 @@ under its [upstream license](https://github.com/shbhmrzd/rattle-cover/blob/e597a
 Both files change the comments and reverse the conditional branches.
 The second also adds the owner-preservation condition.
 
+### rattle-foundation/rattle
+
+[report.json](examples/contract-check/report.json) includes excerpts of contracts
+and build files of [rattle-foundation/rattle at v0.1.0-preview.2](https://github.com/rattle-foundation/rattle/tree/v0.1.0-preview.2)
+under its [Apache-2.0 license](https://github.com/rattle-foundation/rattle/blob/v0.1.0-preview.2/LICENSE).
+Long excerpts are shortened.
+
 ## Naming Matters observations
 
 [8endit supplied the observations](https://github.com/saromanov/rattle-coverage/issues/2#issuecomment-7901735961)
