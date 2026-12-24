@@ -29,7 +29,8 @@ jq -s -f scripts/diff.jq "$d/before.json" "$d/after.json"
 ```
 
 The explicit comparison returns `{"comparable":true,"before":"match","after":"mismatch"}`.
-The branch diff lists one unmatched head finding. The CLI validates the
+The review diff lists one new finding and no resolved findings, with both
+unmatched counts zero. The CLI validates the
 manually recorded observations and compares them. It does not execute the
 pseudocode. Proof coverage stays null. This illustrates a review check for
 one input and makes no claim about the actual Rattle allocator or a proof

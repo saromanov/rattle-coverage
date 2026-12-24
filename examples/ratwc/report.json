@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.4",
   "build": {
     "repository": "saromanov/ratwc",
     "revision": "3f232cf7384dd2cf896a5c0ff1eeec64779e0c4f",
@@ -45,7 +45,7 @@
     }
   },
   "verification": {
-    "producer": "rattle-coverage@0.2",
+    "producer": "rattle-coverage@0.4",
     "inventory": "complete",
     "verdict": "checked",
     "results": {

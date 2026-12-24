@@ -28,8 +28,8 @@ bash tests/witness.sh
 
 Both explicit comparisons return
 `{"comparable": true, "before": "mismatch", "after": "match"}`.
-The branch diff reports two unmatched base findings and zero resolutions.
-Proof and mutation summaries remain unavailable. These examples follow
+The review diff reports two resolved findings, no new findings and zero
+unmatched counts. Proof and mutation summaries remain unavailable. These examples follow
 [issue #2](https://github.com/saromanov/rattle-coverage/issues/2).
 
 See also the [seven external Naming Matters observations](naming-matters/README.md).

@@ -1,9 +1,10 @@
-# Naming Matters · external v0.3 observations
+# Naming Matters · external v0.4 observations
 
 [8endit shared these fixtures in #2](https://github.com/saromanov/rattle-coverage/issues/2#issuecomment-7901735961)
 and invited their use for interoperability testing. This snapshot preserves the
 [original manifest](https://rattle-index.vencrow.chatgpt.site/witnesses/naming-matters/manifest.json)
-and seven JSON files byte for byte. [SHA256SUMS](SHA256SUMS) pins this copy.
+and seven observations, with the version marker updated to `0.4` for the current
+witness schema. [SHA256SUMS](SHA256SUMS) pins this copy.
 The [local manifest](manifest.json) links each observation to its source at
 [AnTT algebra pilot revision e8e35b5](https://github.com/pghiasia/antt-linear-algebra/tree/e8e35b523e751548b15d43044d6eaf1bac07a6c9).
 

@@ -1,29 +1,34 @@
-# Rattle verification coverage report v0.3
+# Rattle verification coverage report v0.4
 
 This working draft defines one JSON document per crate, revision and build configuration.
 The [schema](report.schema.json) uses [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12).
 The report version evolves independently of the schema dialect.
+The schema accepts only version `"0.4"`.
 
 ## Document structure
 
 | Field | Contents | Required |
 | --- | --- | --- |
 | `version` | Report format version | Yes |
-| `build` | Repository, revision, crate, target, features, scope, test inclusion and toolchain | Yes |
-| `functions` | Function IDs mapped to source paths and lines | Yes |
+| `build` | Repository, revision, crate, target, features, scope, test inclusion and toolchain | Unless review is the sole evidence section |
+| `functions` | Function IDs mapped to source paths and lines | Unless review is the sole evidence section |
 | `verification` | Crate verdict, inventory, trust assumptions and per-function results | Optional |
 | `implementation` | Mutations of function bodies | Optional |
 | `contract` | Mutations of specifications | Optional |
 | `review` | Findings relative to a base revision | Optional |
 
-Include at least one optional section. See the [example report](examples/head.json) for all four sections.
+Include at least one optional section. `build` and `functions` may both be omitted
+only when `review` is the sole evidence section. If `verification`,
+`implementation`, `contract`, `build` or `functions` is present, both `build`
+and `functions` are required. See the [example report](examples/head.json) for all four evidence sections.
 Validate each document against the schema, then run [check.jq](scripts/check.jq)
-to check function references, complete inventories and evidence for checked survivors.
+to check function references when functions are present, complete inventories,
+evidence for checked survivors and review repository and head consistency.
 Other rules below, including identifier stability, remain the responsibility of producers.
 
 ## Writing and merging reports
 
-- Emit `version` as the string `"0.3"` for this draft and include at least one evidence section. Omission means unavailable.
+- Emit `version` as the string `"0.4"` for this draft and include at least one evidence section. Omission means unavailable.
   Reject duplicate JSON keys during parsing. Use immutable revision and
   toolchain identifiers, sorted enabled features, and a target identifying
   the executable when scope is reachable. Use repository-relative paths and
@@ -71,11 +76,10 @@ compile failures reported separately. A surviving deleted postcondition may
 still matter to external callers. Weakening a precondition can make the
 implementation harder to prove. Preserve the operator and actual edit.
 
-### Mutation triage and proof follow-up (v0.3)
+### Mutation triage and proof follow-up
 
 Both mutation sections accept optional per-mutant `triage` and
-`proof_followup` objects. Versions 0.1 and 0.2 reject these fields.
-Keep the original `outcome` unchanged. The diff ignores both objects
+`proof_followup` objects. Keep the original `outcome` unchanged. The diff ignores both objects
 when matching transitions. Neither changes verification counts.
 
 `triage.classification` records a reviewer's assessment.
@@ -113,45 +117,71 @@ out by the specification. See the [examples](examples/triage/README.md).
 An adapter for rattle-review could emit this section alone. Source edits are
 review prompts. Semantic implication requires independent evidence.
 
-### Branch-level review findings (v0.2)
+### Review findings in v0.4
 
-The schema still accepts v0.1 and v0.2 reports. From v0.2 onward it permits two
-optional nonempty strings on each `review.findings[]` entry.
+A `review` object requires nonempty `producer`, `base`, `repository`, `head`
+and a `findings` array. `base` and `head` identify the compared revisions and
+`repository` identifies the repository, so a review-only report needs no build.
+When both `build` and `review` are present, `review.repository` must equal
+`build.repository` and `review.head` must equal `build.revision`.
 
-| Field | Meaning | Example |
-| --- | --- | --- |
-| `branch_selector` | Guard identifying the contract branch | `result.2 ≡ 0` |
-| `result_projection` | Component the reviewer examined | `result.1` |
+Review-only reports omit `build` and `functions`. That shape is allowed only when
+`review` is the sole evidence section. A report with `build` or `functions` must
+include both, and any `verification`, `implementation` or `contract` section
+requires both as before.
 
-Either field can be omitted. For branch comparisons, supply both and use
-stable producer-specific spelling. The comparator uses exact string equality
-and does not normalize expressions. Use a fully qualified function ID when
-available. Otherwise the file path identifies the scope.
+Each entry in `review.findings` requires nonempty `rule`, `message` and `path`,
+a one-based `line`, and `side`. `side` is `base` or `head` and identifies which
+revision `path` and `line` refer to.
 
-[diff.jq](scripts/diff.jq) compares two review snapshots from the same
-producer (including version) against the same `review.base`. Missing sections
-or different producers or bases yield `review: null`. Use the same review
-scope and rules for both snapshots. An empty findings array means the
-review ran and reported nothing.
+Optional fields describe the change for a reader:
 
-The identity combines rule, function ID (or path), selector and projection.
-Line numbers and messages are display metadata. Duplicate identities cause
-an error. Entries missing either new field are excluded from matching and
-counted in `unmatched_base` and `unmatched_head`. Check those counts before
-interpreting the delta, especially when migrating from v0.1.
+| Field | Meaning |
+| --- | --- |
+| `kind` | `weaker`, `unknown`, `note` or `added`. Display metadata. |
+| `before` | Nonempty excerpt of the earlier text. |
+| `after` | Nonempty excerpt of the later text. |
+| `function` | Fully qualified function ID when the finding concerns a function. |
+| `clause` | Nonempty clause name when the finding concerns one clause. |
+| `witness_artifact` | Relative JSON observation path, permitted only when `build` and `functions` are present. |
 
-`new_findings` contains head-only observations and `resolved_findings`
-contains base-only observations. Resolved means the structured observation
-disappeared. Changes to identifiers or review scope can also cause this.
-Neither list changes proof counts. See the [booking fixture](examples/booking/README.md).
+When one side has no text, omit that excerpt instead of writing an empty string.
+`kind`, `before`, `after`, `side`, `message`, `line` and `witness_artifact` are
+not part of finding identity. `clause` is part of finding identity.
 
-### Intended behavior witnesses (v0.3)
+### Review comparator
+
+[diff.jq](scripts/diff.jq) compares two review snapshots only when they share
+`producer`, `base` and `repository`. Their `head` values and build revisions may
+differ. Missing sections or different producers, bases or repositories yield
+`review: null`. Use the same review scope and rules for both snapshots. An empty
+findings array means the review ran and reported nothing.
+
+Finding identity combines `rule`, the function ID (or `path` when `function` is
+absent), and the optional `clause`. Display metadata and witness references do
+not participate. Occurrences with the same identity form a multiset instead of
+causing an error. Within each identity, occurrences keep their input array
+order. The first `min(count_base, count_head)` occurrences pair by position.
+Extra base occurrences go to `resolved_findings`, and extra head occurrences go
+to `new_findings`. Results are ordered by the lexicographically sorted identity
+key, then by occurrence order. As a result, two identical identities in base and
+one in head produce one resolved finding; one in base and two in head produce
+one new finding.
+
+`unmatched_base` and `unmatched_head` are always `0`: every finding has an
+identity and pairs by count. A change to `rule`, function, path or clause
+produces a new and resolved pair instead of an unmatched entry. A resolved
+finding means the structured observation disappeared. Neither list changes
+proof or mutation counts. See the [booking fixture](examples/booking/README.md).
+
+### Intended behavior witnesses
 
 A review finding may include `witness_artifact`, a relative JSON file path
 under the directory containing the report. Use simple file names as defined
-in the report schema. Bundle the file with the report. Earlier report
-versions reject this field. The source census remains a separate prototype,
-and the existing verification-only generator continues to emit v0.2.
+in the report schema. Bundle the file with the report. The field is permitted
+only when `build` and `functions` are present and is rejected in a review-only
+report, because a witness repeats the build repository and revision. The source
+census remains a separate prototype.
 
 Use [witness.schema.json](witness.schema.json) for each observation.
 `subject` repeats the build repository and pinned revision, the finding path
@@ -175,11 +205,8 @@ distinguishing booleans from numbers. Numbers use exact decimal
 comparison. A change of intent, scope, method, subject identity, input or
 expected value yields `{"comparable":false}`. A match covers one input only.
 
-The branch diff never reads artifacts. A finding without both branch fields
-remains unmatched. If both are supplied, only branch identity participates
-in that diff. A missing witness never establishes a fix. See the
-[worked examples](examples/witnesses/README.md).
-
+The review diff never reads artifacts and ignores `witness_artifact`. A missing
+witness never establishes a fix. See the [worked examples](examples/witnesses/README.md).
 
 ## Comparison boundaries
 
@@ -200,9 +227,9 @@ Formatting edits can appear as removal plus addition. It compares recorded
 proof flags only between checked builds. For mutations it reports only matched
 rejected-to-survived transitions under matching producer, profile and mode.
 An empty transition list covers only matched cases. Null means unavailable
-or incomparable. New sites, removed functions, trust changes and unstructured review
-findings require separate inspection in this prototype. Do not gate merges
+or incomparable. New sites, removed functions, trust changes and review finding
+identity changes require separate inspection in this prototype. Do not gate merges
 on a composite score.
 
-Before freezing 0.3, agree on stable compiler function IDs, how AnTT evidence
+Before freezing 0.4, agree on stable compiler function IDs, how AnTT evidence
 maps to source clauses, and which proof dependencies a mutation run rebuilds.

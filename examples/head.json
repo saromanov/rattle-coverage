@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.4",
   "build": {
     "repository": "example/math", "revision": "head-demo", "crate": "math",
     "target": "x86_64-unknown-linux-gnu", "features": [],
@@ -44,9 +44,11 @@
   },
   "review": {
     "producer": "example-review@1", "base": "base-demo",
+    "repository": "example/math", "head": "head-demo",
     "findings": [{
       "rule": "contract-changed", "function": "math::max",
-      "path": "src/lib.rt", "line": 8, "message": "Check removal of the input equality clause."
+      "path": "src/lib.rt", "line": 8, "side": "head",
+      "message": "Check removal of the input equality clause."
     }]
   }
 }

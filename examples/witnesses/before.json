@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "build": {
     "repository": "example/math", "revision": "before", "crate": "math",
     "target": "synthetic", "features": [], "scope": "all", "tests": false,
@@ -11,14 +11,15 @@
   },
   "review": {
     "producer": "example-review@1", "base": "common-ancestor",
+    "repository": "example/math", "head": "before",
     "findings": [
       {
-        "function": "math::determinant", "path": "math.txt", "line": 1,
+        "function": "math::determinant", "path": "math.txt", "line": 1, "side": "head",
         "rule": "intended-behavior-mismatch", "witness_artifact": "determinant-before.json",
         "message": "The zero matrix has determinant 0, but the definition returns 1."
       },
       {
-        "function": "math::max", "path": "math.txt", "line": 2,
+        "function": "math::max", "path": "math.txt", "line": 2, "side": "head",
         "rule": "intended-behavior-mismatch", "witness_artifact": "max-before.json",
         "message": "The upper bound 255 is neither input."
       }

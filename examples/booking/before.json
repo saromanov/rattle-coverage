@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.4",
   "build": {
     "repository": "example/booking", "revision": "before", "crate": "booking",
     "target": "unknown", "features": [], "scope": "all", "tests": false,
@@ -8,11 +8,10 @@
   "functions": {"booking::reserve": {"path": "src/lib.rt", "line": 3}},
   "review": {
     "producer": "example-review@1", "base": "common-ancestor",
+    "repository": "example/booking", "head": "before",
     "findings": [{
-      "function": "booking::reserve", "path": "src/lib.rt", "line": 6,
-      "rule": "unmentioned-result-projection",
-      "branch_selector": "result.2 ≡ 0",
-      "result_projection": "result.1",
+      "function": "booking::reserve", "path": "src/lib.rt", "line": 6, "side": "head",
+      "rule": "unmentioned-result-projection", "clause": "rejected",
       "message": "The rejection clause leaves the owner unspecified."
     }]
   }

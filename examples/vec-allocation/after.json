@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "build": {
     "repository": "example/buffer",
     "revision": "after",
@@ -19,11 +19,14 @@
   "review": {
     "producer": "example-review@1",
     "base": "common-ancestor",
+    "repository": "example/buffer",
+    "head": "after",
     "findings": [
       {
         "function": "buffer::with_capacity_u32",
         "path": "vec.txt",
         "line": 1,
+        "side": "head",
         "rule": "intended-behavior-mismatch",
         "witness_artifact": "after-observation.json",
         "message": "A temporary allocation increases requested bytes from 32 to 48 despite unchanged capacity."

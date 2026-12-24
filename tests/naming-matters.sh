@@ -30,18 +30,20 @@ scripts/witness compare "$tmp/anon-03.json" "$tmp/anon-07.json" |
 
 # Exercise the six path-only links in a temporary review-only bundle.
 jq -s '{
-  version:"0.3", functions:{},
+  version:"0.4", functions:{},
   build:{repository:.[0].subject.repository,revision:.[0].subject.revision,
     crate:"pilot",target:"synthetic",features:[],scope:"all",tests:false,toolchain:"source-only"},
-  review:{producer:"fixture@1",base:"pilot",findings:[
+  review:{producer:"fixture@1",base:"pilot",
+    repository:.[0].subject.repository,head:.[0].subject.revision,findings:[
     to_entries[] | {rule:"intended-behavior-mismatch",message:.value.intent,
-      path:.value.subject.path,line:1,witness_artifact:"anon-0\(.key+1).json"}]}
+      path:.value.subject.path,line:1,side:"head",witness_artifact:"anon-0\(.key+1).json"}]}
 }' "$tmp"/anon-0[1-6].json > "$tmp/report.json"
 scripts/witness check "$tmp/report.json" | jq -e '.checked_witnesses==6'
 jq -e -f scripts/check.jq "$tmp/report.json"
 jq '.review.findings=[]' "$tmp/report.json" > "$tmp/empty.json"
 jq -s -f scripts/diff.jq "$tmp/report.json" "$tmp/empty.json" | jq -e '
-  .review.unmatched_base==6 and .review.resolved_findings==[] and
+  .review.unmatched_base==0 and .review.unmatched_head==0 and
+  (.review.resolved_findings|length)==6 and .review.new_findings==[] and
   .base==null and .head==null and .changes==[] and .implementation==null and .contract==null'
 
 jq --slurpfile control "$tmp/anon-07.json" '

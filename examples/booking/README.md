@@ -20,7 +20,8 @@ Run from the repository root.
 jq -s -f scripts/diff.jq examples/booking/before.json examples/booking/after.json
 ```
 
-Expect one resolved observation for `result.1` under `result.2 ≡ 0`.
+Expect one resolved observation for clause `rejected` on `booking::reserve`.
 These are illustrative source reviews. Neither Rattle nor an external
 analyzer produced the fixtures. The [test](../../tests/review.sh) also
-keeps two synthetic findings across a line shift and message rewrite.
+exercises display metadata changes, clause identity, multiset counts and
+review-only reports.

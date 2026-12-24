@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.4",
   "build": {
     "repository": "example/booking",
     "revision": "after",
@@ -19,6 +19,8 @@
   "review": {
     "producer": "example-review@1",
     "base": "common-ancestor",
+    "repository": "example/booking",
+    "head": "after",
     "findings": []
   }
 }

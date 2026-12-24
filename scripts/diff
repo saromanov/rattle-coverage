@@ -12,10 +12,15 @@ for report in "$@"; do
   jq -e -s '
     def clauses: type=="array" and all(.[]; type=="string" and length>0);
     length==1 and (.[0] |
-      (.build|type=="object") and (.functions|type=="object") and
-      (.verification==null or
-        ((.verification.results|type=="object") and
-         all(.verification.results[]; (.ensures|clauses) and (.requires|clauses) and (.proved|clauses)))))
+      if has("build") or has("functions") or has("verification") or
+         has("implementation") or has("contract") then
+        (.build|type=="object") and (.functions|type=="object") and
+        (.verification==null or
+          ((.verification.results|type=="object") and
+           all(.verification.results[]; (.ensures|clauses) and (.requires|clauses) and (.proved|clauses))))
+      else
+        (.review|type=="object") and (.review.findings|type=="array")
+      end)
   ' "$report" >/dev/null || { echo "Invalid report: $report" >&2; exit 2; }
   jq -e -f "$scripts/check.jq" "$report" >/dev/null || exit 2
 done

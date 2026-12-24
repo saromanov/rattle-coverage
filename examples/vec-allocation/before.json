@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "build": {
     "repository": "example/buffer",
     "revision": "before",
@@ -19,6 +19,8 @@
   "review": {
     "producer": "example-review@1",
     "base": "common-ancestor",
+    "repository": "example/buffer",
+    "head": "before",
     "findings": []
   }
 }

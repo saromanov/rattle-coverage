@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Rattle verification coverage report 0.3",
+  "title": "Rattle verification coverage report 0.4",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "build", "functions"],
+  "required": ["version"],
   "anyOf": [{"required":["verification"]},{"required":["implementation"]},{"required":["contract"]},{"required":["review"]}],
   "properties": {
-    "version": {"enum":["0.1","0.2","0.3"]},
+    "version": {"const": "0.4"},
     "build": {
       "type":"object", "additionalProperties":false,
       "required":["repository","revision","crate","target","features","scope","tests","toolchain"],
@@ -50,36 +50,50 @@
     "implementation":{"$ref":"#/$defs/run"},
     "contract":{"$ref":"#/$defs/run"},
     "review":{
-      "type":"object","additionalProperties":false,"required":["producer","base","findings"],
+      "type":"object","additionalProperties":false,
+      "required":["producer","base","repository","head","findings"],
       "properties":{
-        "producer":{"$ref":"#/$defs/text"},"base":{"$ref":"#/$defs/text"},
+        "producer":{"$ref":"#/$defs/text"},
+        "base":{"$ref":"#/$defs/text"},
+        "repository":{"$ref":"#/$defs/text"},
+        "head":{"$ref":"#/$defs/text"},
         "findings":{"type":"array","items":{
-          "type":"object","additionalProperties":false,"required":["rule","message","path","line"],
+          "type":"object","additionalProperties":false,"required":["rule","message","path","line","side"],
           "properties":{
-            "rule":{"$ref":"#/$defs/text"},"message":{"$ref":"#/$defs/text"},
-            "path":{"$ref":"#/$defs/text"},"line":{"type":"integer","minimum":1},
+            "rule":{"$ref":"#/$defs/text"},
+            "message":{"$ref":"#/$defs/text"},
+            "path":{"$ref":"#/$defs/text"},
+            "line":{"type":"integer","minimum":1},
+            "side":{"enum":["base","head"]},
+            "kind":{"enum":["weaker","unknown","note","added"]},
+            "before":{"$ref":"#/$defs/text"},
+            "after":{"$ref":"#/$defs/text"},
             "function":{"$ref":"#/$defs/text"},
-            "branch_selector":{"$ref":"#/$defs/text"},
-            "witness_artifact":{"type":"string","pattern":"^[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*\\.json$"},
-            "result_projection":{"$ref":"#/$defs/text"}
+            "clause":{"$ref":"#/$defs/text"},
+            "witness_artifact":{"type":"string","pattern":"^[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*\\.json$"}
           }
         }}
       }
     }
   },
-  "if":{"properties":{"version":{"const":"0.1"}}},
-  "then":{"properties":{"review":{"properties":{"findings":{"items":{
-    "properties":{"branch_selector":false,"result_projection":false}
-  }}}}}},
-  "allOf":[{
-    "if":{"properties":{"version":{"enum":["0.1","0.2"]}}},
-    "then":{"properties":{
-      "implementation":{"$ref":"#/$defs/legacy_run"},
-      "contract":{"$ref":"#/$defs/legacy_run"},
-      "review":{"properties":{"findings":{"items":{
-      "properties":{"witness_artifact":false}
-    }}}}}}
-  }],
+  "allOf": [
+    {
+      "if": {"anyOf":[
+        {"required":["verification"]},
+        {"required":["implementation"]},
+        {"required":["contract"]},
+        {"required":["build"]},
+        {"required":["functions"]}
+      ]},
+      "then":{"required":["build","functions"]}
+    },
+    {
+      "if":{"not":{"required":["build"]}},
+      "then":{"properties":{"review":{"properties":{"findings":{"items":{"properties":{
+        "witness_artifact":false
+      }}}}}}}
+    }
+  ],
   "$defs":{
     "text":{"type":"string","minLength":1},
     "list":{"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/text"}},
@@ -120,11 +134,6 @@
       },
       "if":{"required":["proof_followup"]},
       "then":{"properties":{"outcome":{"const":"rejected"}}}
-    },
-    "legacy_run":{
-      "properties":{"mutants":{"additionalProperties":{
-        "properties":{"triage":false,"proof_followup":false}
-      }}}
     },
     "run":{
       "type":"object","additionalProperties":false,

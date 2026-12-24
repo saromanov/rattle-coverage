@@ -13,7 +13,7 @@ The max pair illustrates a rejected-to-survived transition. The separate
 status. Its archived proof failed, but a repaired proof checked with the
 same specification. Both the original rejection and the repair result remain
 visible. These three examples and their artifact references are synthetic.
-See the [field definitions](../../SPECIFICATION.md#mutation-triage-and-proof-follow-up-v03).
+See the [field definitions](../../SPECIFICATION.md#mutation-triage-and-proof-follow-up).
 
 ## External interoperability check
 

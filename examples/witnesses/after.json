@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "build": {
     "repository": "example/math",
     "revision": "after",
@@ -23,6 +23,8 @@
   "review": {
     "producer": "example-review@1",
     "base": "common-ancestor",
+    "repository": "example/math",
+    "head": "after",
     "findings": []
   }
 }

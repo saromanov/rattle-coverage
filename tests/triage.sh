@@ -10,7 +10,7 @@ for f in "$base" "$head" examples/triage/repair.json examples/base.json examples
   validate "$f"
   jq -e -f scripts/check.jq "$f" >/dev/null
 done
-for edit in '.version="0.2"' '.version="0.1"' '.contract.mutants[].triage.classification="unknown"' \
+for edit in '.version="0.3"' '.version="0.1"' '.contract.mutants[].triage.classification="unknown"' \
   '.implementation.mutants[].triage.reason=""' \
   '.implementation.mutants[].proof_followup={result:"contract_violation",checker:"x@1",artifact:"ref"}'; do
   jq "$edit" "$head" > "$tmp/bad"

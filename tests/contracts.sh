@@ -29,7 +29,8 @@ git -C "$repo" add src
 git -C "$repo" -c user.name=test -c user.email=test@example.org commit -qm fixture --no-gpg-sign
 scripts/generate --scan "$repo" "$tmp/scan"
 base=$tmp/scan/report.json
-jq -e '(.functions|length)==2 and .functions["demo::inner::g"].line==1 and
+jq -e '.version=="0.4" and .verification.producer=="rattle-coverage@0.4" and
+  (.functions|length)==2 and .functions["demo::inner::g"].line==1 and
   .functions["demo::f"]=={path:"src/lib.rt",line:4} and
   .verification.results["demo::f"]=={requires:["x < 42"],ensures:["same: result ≡ x","result < 42"],proved:[]}' "$base"
 gate() {

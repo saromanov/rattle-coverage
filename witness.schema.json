@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Intended behavior observation (rattle-coverage 0.3)",
+  "title": "Intended behavior observation (rattle-coverage 0.4)",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "subject", "intent", "scope", "method", "input", "observed", "expected"],
   "properties": {
-    "version": {"const": "0.3"},
+    "version": {"const": "0.4"},
     "subject": {
       "type": "object",
       "additionalProperties": false,

@@ -1,5 +1,5 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "subject": {"repository": "example/math", "revision": "after", "path": "math.txt", "function": "math::max"},
   "intent": "larger input by ascending sort v1",
   "scope": "two unsigned 8-bit integers",

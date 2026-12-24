@@ -8,13 +8,13 @@ A function can still pass verification after someone removes an important
 postcondition. Counting functions with proofs can hide that change.
 This project proposes a shared JSON format for comparing Rattle builds in CI.
 
-**Draft v0.3** · [Specification](SPECIFICATION.md) · [JSON Schema](report.schema.json) · [Discussion in Rattle #355](https://github.com/anthropics/rattle/issues/355)
+**Draft v0.4** · [Specification](SPECIFICATION.md) · [JSON Schema](report.schema.json) · [Issue #6](https://github.com/saromanov/rattle-coverage/issues/6) · [Discussion in Rattle #355](https://github.com/anthropics/rattle/issues/355)
 
 [Try the determinant and max witnesses](examples/witnesses/README.md) to compare a concrete result with an independent expectation, even without a proof verdict.
 
 [Explore the v0.3 source census prototype](drafts/v0.3/README.md) for the contract-census importer, reproduction steps and limitations.
 
-[Mutation triage in v0.3](examples/triage/README.md) records reviewer labels and follow-up checks separately from the original outcome.
+[Mutation triage in v0.4](examples/triage/README.md) records reviewer labels and follow-up checks separately from the original outcome.
 
 ## Try the example
 
@@ -64,7 +64,7 @@ section records findings about a specific diff. The comparison script flags
 textual changes for review. It cannot determine whether two clauses are
 logically equivalent.
 
-## Compare branch-level review findings
+## Compare review findings
 
 In the [booking example](examples/booking/README.md), the rejection clause
 leaves the owner unspecified. The corrected contract preserves it. Run
@@ -75,7 +75,19 @@ jq -s -f scripts/diff.jq examples/booking/before.json examples/booking/after.jso
 
 The diff reports one resolved finding and no new findings. Proof counts
 remain unavailable. Run `tests/review.sh` with Bash, jq and Python jsonschema
-to check the example and compatibility with v0.1.
+to check the example, review-only reports, finding identity and multiset counts.
+
+A review finding requires `rule`, `message`, `path`, `line` and `side`
+(`base` or `head`). Optional display metadata includes `kind` (`weaker`,
+`unknown`, `note` or `added`), nonempty `before` and `after` excerpts and
+`function`. `clause` is optional and participates in finding identity. A
+report whose only evidence section is `review` may omit `build` and `functions`;
+it identifies the subject with `review.repository`, `review.base` and
+`review.head`. When both `build` and `review` are present, the repository and
+head must match. `witness_artifact` is allowed only when `build` and `functions`
+are present. The comparator matches findings by rule, function ID or path, and
+clause. It ignores display metadata, counts duplicate identities as multisets,
+and keeps `unmatched_base` and `unmatched_head` at zero.
 
 ## Check a report
 
