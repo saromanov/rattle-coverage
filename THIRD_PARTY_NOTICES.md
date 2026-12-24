@@ -28,6 +28,14 @@ The second also adds the owner-preservation condition.
 
 ### rattle-foundation/rattle
 
+Copyright 2026 Anthropic PBC
+
+This product includes software developed at Anthropic PBC.
+rattle-foundation/rattle is a modified version of Anthropic's Rattle and of
+[Open Rattle](https://github.com/openrattleorg/rattle), maintained by its contributors.
+See the upstream NOTICE ([preview.1](https://github.com/rattle-foundation/rattle/blob/v0.1.0-preview.1/NOTICE),
+[preview.2](https://github.com/rattle-foundation/rattle/blob/v0.1.0-preview.2/NOTICE)).
+
 [report.json](examples/contract-check/report.json) includes excerpts of contracts
 and build files of rattle-foundation/rattle at two releases:
 [v0.1.0-preview.1](https://github.com/rattle-foundation/rattle/tree/v0.1.0-preview.1) (what was there before)
