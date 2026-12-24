@@ -1,4 +1,4 @@
-// A declined request must preserve the previous booking.
+// A declined request must preserve the previous booking. Adapted by rattle-coverage from shbhmrzd/rattle-cover (Apache-2.0).
 #[total]
 pub fn reserve(slot: u64, owner: u64, id: u64) -> (u64, u64, u64)
     ensures status { result.2 ≤ 1 }

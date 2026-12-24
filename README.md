@@ -1,5 +1,7 @@
 # rattle-coverage
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **What did this pull request prove, and which guarantees did it lose?**
 
 A function can still pass verification after someone removes an important
@@ -164,3 +166,13 @@ installed to exercise both modes and the failure path.
 The generator is experimental. If you maintain a verification
 or mutation tool, [open an issue](https://github.com/saromanov/rattle-coverage/issues)
 with a sample of its output and any fields the format cannot express.
+
+## License
+
+The [MIT License](LICENSE) covers the original specification, JSON schemas,
+documentation, scripts and tests in this repository. You can use the schemas
+in your own tools and distribute modified copies. Include the copyright and
+permission notice when distributing copies or substantial portions.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) for external fixtures,
+adapted examples and upstream source excerpts.

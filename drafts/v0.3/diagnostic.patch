@@ -1,3 +1,6 @@
+# Copyright 2026 Zdgsd
+# SPDX-License-Identifier: Apache-2.0
+# Modified by rattle-coverage to bound searches at the next signature.
 --- contract-census
 +++ bounded
 @@ -48,10 +48,11 @@
