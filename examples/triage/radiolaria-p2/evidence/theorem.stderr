@@ -1,0 +1,12 @@
+error: computed as a goal is, one side reads `◌≡◌ {A = ℕ} 1 0` (expected)
+  --> tests/programs/radik_p2/proofs/Lib.antt:27:34
+   |
+27 | reopen-returns-clause-silent _ = refl
+   |                                  ^^^^
+      computed as far as they go, the two types are `Path ℕ 1 0` (expected) and `Path ℕ 1 1` (found)
+      expected type `reopen-ensures-silent {𝓁} record {} before.this-call before.args.s ((before.args.s.0, true, false, (before.args.s.3.0, false)), 1, false, before.args.s.0.0.1)`
+      but this has type `◌≡◌ {A = ℕ} 1 1`
+      `before` is not in scope here, so what is shown does not paste back as it stands: the text binds it as `_`, at 27:30; write a name there first
+      (to paste this, add: from Rattle.radik_p2.contracts use reopen-ensures-silent; from RattleGenerated.Prelude use ℕ; from std.Bool use true)
+
+found 1 error

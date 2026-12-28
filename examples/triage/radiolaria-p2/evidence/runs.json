@@ -1,0 +1,43 @@
+{
+  "repository": "AAkhtanin/radiolaria-research-lab",
+  "revision": "2e92ffc607b4c96dea4b49e95605eb223021160e",
+  "answer_counts_source": "README.md#reading-the-results",
+  "runs": [
+    {
+      "phase": "A",
+      "record": "models/P2/series/A/record.json",
+      "record_sha256": "566075751140df26ec6ed6e40f1925a95633c3d31fd8717e3e30f73e41a8aeba",
+      "admitted_answer_exports": 13,
+      "exit": {
+        "contracts": 0,
+        "theorem": 0,
+        "typing": 0
+      },
+      "source_sha256": "83520d9cd8cce18fa9265ae91ab792b9b8730488bb268c13cd5e2502b7d0ccca"
+    },
+    {
+      "phase": "B",
+      "record": "models/P2/series/B/record.json",
+      "record_sha256": "984444c482c95693078076db95d46a1d29f365c871c79c7951bc47667591c186",
+      "admitted_answer_exports": 13,
+      "exit": {
+        "contracts": 0,
+        "theorem": 1
+      },
+      "source_sha256": "db53bc3b87e6f40bc6aa7f6b4beaf7f2f74a43b9672876d604a6f0dc228b9c29",
+      "diagnostic_sha256": "27f0c0a3fd6aa4b8928e368f36ab0b2d5febc93c1866688a1c396d01ed303e1a"
+    },
+    {
+      "phase": "A2",
+      "record": "models/P2/series/A2/record.json",
+      "record_sha256": "e28d17966df54591e9febad8f66c8a451d0394bb03c4a967cfff2597ba97156b",
+      "admitted_answer_exports": 13,
+      "exit": {
+        "contracts": 0,
+        "theorem": 0,
+        "typing": 0
+      },
+      "source_sha256": "83520d9cd8cce18fa9265ae91ab792b9b8730488bb268c13cd5e2502b7d0ccca"
+    }
+  ]
+}

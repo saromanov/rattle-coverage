@@ -36,3 +36,9 @@ collection of mutant records. It lacks per-build control data and individual
 verdict files, so it cannot establish a full checked run. The test validates
 all 82 objects against the report schema's shared mutant definition and
 checks the records against their source, including all seven reason codes.
+
+## A rejection with the answer count unchanged
+
+[Radiolaria P2](radiolaria-p2/) records a one-byte edit, the original proof
+diagnostic and the restored run. Run `bash tests/radiolaria-p2.sh` to check
+how the reader reports a rejection without a separate proof follow-up.

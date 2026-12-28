@@ -44,6 +44,29 @@ Both are under the Apache-2.0 license ([preview.1](https://github.com/rattle-fou
 [preview.2](https://github.com/rattle-foundation/rattle/blob/v0.1.0-preview.2/LICENSE)).
 Long excerpts are shortened.
 
+## Radiolaria P2
+
+Copyright (c) 2026 Andrii Akhtanin
+
+Andrii Akhtanin licenses his contributions to the [P2 fixture](examples/triage/radiolaria-p2/),
+its [test](tests/radiolaria-p2.sh) and accompanying documentation under the
+[MIT License](LICENSE). For [theorem.stderr](examples/triage/radiolaria-p2/evidence/theorem.stderr),
+this grant covers only material he owns in the [original diagnostic](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/models/P2/series/B/theorem.stderr),
+including the [quoted proof line](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/models/P2/series/A/target/proofs/Lib.antt#L27).
+This grant does not extend to the rest of Radiolaria or change the
+[research lab license](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/LICENSE).
+
+The diagnostic is reproduced unchanged. Any third-party material retains
+its upstream terms. See the [Rattle license](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/LICENSE),
+the [local Apache 2.0 license](LICENSES/Apache-2.0.txt) and the
+[Rattle NOTICE](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/NOTICE).
+
+> Rattle
+>
+> Copyright 2026 Anthropic PBC
+>
+> This product includes software developed at Anthropic PBC.
+
 ## Naming Matters observations
 
 [8endit supplied the observations](https://github.com/saromanov/rattle-coverage/issues/2#issuecomment-7901735961)
