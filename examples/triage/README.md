@@ -15,6 +15,9 @@ same specification. Both the original rejection and the repair result remain
 visible. These three examples and their artifact references are synthetic.
 See the [field definitions](../../SPECIFICATION.md#mutation-triage-and-proof-follow-up).
 
+The [Sinapsi SSH gateway fixtures](sinapsi-sshgw/README.md) show original
+rejections, independent follow-ups and unreported follow-ups in published runs.
+
 ## External interoperability check
 
 [Socialpranker's pinned labels](https://github.com/Socialpranker/rattle-explain/blob/ebc4e7179dd254b82039050b35399227921980ad/docs/rattle-examples-triage.json)
