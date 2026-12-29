@@ -47,11 +47,12 @@ def build_key:
   if .build == null then null else .build | del(.revision) end;
 # A textual change cannot establish logical weakening or strengthening.
 def classify:
-  if .field=="ensures" and (.removed|length)>0 then "potential_regression"
+  if (.field=="ensures" or .field=="always") and (.removed|length)>0 then "potential_regression"
   elif .field=="requires" and (.added|length)>0 then "potential_regression"
   elif .field=="proved" and (.removed|length)>0 then "proof_loss"
   elif .field=="proved" then "proof_gain"
   elif .field=="ensures" then "postcondition_added"
+  elif .field=="always" then "always_added"
   else "precondition_removed" end;
 .[0] as $a | .[1] as $b |
 if length != 2 or ($a|build_key) != ($b|build_key)
@@ -60,8 +61,9 @@ then error("expected two comparable builds") else
  changes:[ (($b|results) | keys[]) as $id |
    ($a|results)[$id] as $x | ($b|results)[$id] as $y |
    select($x != null) |
-   (if $a.verification.verdict=="checked" and $b.verification.verdict=="checked"
-    then ["requires","ensures","proved"] else ["requires","ensures"] end)[] as $field |
+   ("requires", "ensures",
+    (if ($x|has("always")) and ($y|has("always")) then "always" else empty end),
+    (if $a.verification.verdict=="checked" and $b.verification.verdict=="checked" then "proved" else empty end)) as $field |
    (if $field=="proved" then ($x|guarantees) else $x[$field] end) as $p |
    (if $field=="proved" then ($y|guarantees) else $y[$field] end) as $q |
    select(($p|sort)!=($q|sort)) |

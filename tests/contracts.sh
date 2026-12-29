@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fast scanner and policy checks without an installed compiler.
+# Scanner, schema and policy checks without an installed compiler.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
@@ -7,23 +7,7 @@ trap 'rm -rf "$tmp"' EXIT
 repo=$tmp/demo
 git init -q "$repo"
 mkdir -p "$repo/src"
-cat > "$repo/src/lib.rt" <<'RT'
-#[cfg(test)]
-mod tests;
-pub mod inner;
-pub fn f(x: u8) -> u8
-    requires {
-        x < 42
-    }
-    ensures same {
-        result ≡
-          x // same input
-    }
-    ensures { result < 42 }
-{
-    x
-}
-RT
+cp tests/fixtures/contracts/lib.rt "$repo/src/lib.rt"
 echo 'pub fn g() {}' > "$repo/src/inner.rt"
 printf 'mod\textra;\n' >> "$repo/src/lib.rt"
 printf 'fn\th() {}\n' > "$repo/src/extra.rt"
@@ -31,11 +15,12 @@ git -C "$repo" add src
 git -C "$repo" -c user.name=test -c user.email=test@example.org commit -qm fixture --no-gpg-sign
 scripts/generate --scan "$repo" "$tmp/scan"
 base=$tmp/scan/report.json
-jq -e '.version=="0.4" and .verification.producer=="rattle-coverage@0.4" and
+jq -e '.version=="0.5" and .verification.producer=="rattle-coverage@0.5" and
   (.functions|length)==3 and .functions["demo::inner::g"].line==1 and
   .functions["demo::extra::h"]=={path:"src/extra.rt",line:1} and
   .functions["demo::f"]=={path:"src/lib.rt",line:4} and
-  .verification.results["demo::f"]=={requires:["x < 42"],ensures:["same: result ≡ x","result < 42"],proved:[]}' "$base"
+  .verification.results["demo::inner::g"].always==[] and
+  .verification.results["demo::f"]=={requires:["x < 42"],ensures:["same: result ≡ x","result < 42"],always:["io: ⊤"],proved:[]}' "$base"
 gate() {
   local status=0
   scripts/diff --fail-on-removed-ensures "$base" "$tmp/head" > "$tmp/result" || status=$?
@@ -55,6 +40,54 @@ jq '.build.crate="another"' "$base" > "$tmp/head"
 gate 2
 jq 'del(.verification.results["demo::f"].ensures)' "$base" > "$tmp/head"
 gate 2
+validate() { python3 -m jsonschema -i "$1" report.schema.json; }
+validate "$base"
+jq '.version="0.4" | .verification.producer="rattle-coverage@0.4" |
+  del(.verification.results[].always)' "$base" > "$tmp/old"
+validate "$tmp/old"
+jq 'del(.verification.results["demo::f"].always)' "$base" > "$tmp/unrecorded"
+validate "$tmp/unrecorded"
+for unrecorded in "$tmp/old" "$tmp/unrecorded"; do
+  scripts/diff "$unrecorded" "$base" | jq -e '.changes==[]'
+  scripts/diff "$base" "$unrecorded" | jq -e '.changes==[]'
+done
+jq '.verification.results["demo::f"].always=[]' "$base" > "$tmp/head"
+validate "$tmp/head"
+gate 0
+jq -e '.changes==[{function:"demo::f",field:"always",removed:["io: ⊤"],added:[],classification:"potential_regression"}]' "$tmp/result"
+scripts/diff "$tmp/head" "$base" | jq -e '
+  .changes==[{function:"demo::f",field:"always",removed:[],added:["io: ⊤"],classification:"always_added"}]'
+
+# Exercise the checked report builder with only the requires and ensures symbols.
+cat > "$tmp/symbols" <<'SYMBOLS'
+Rattle-demo-contracts.f-requires-as-written
+Rattle-demo-contracts.f-ensures-as-written
+Rattle-demo-contracts.f-ensures-same
+SYMBOLS
+scanner=$PWD/scripts/inventory.awk
+(cd "$repo" && gawk -v crate=demo -f "$scanner" src/lib.rt) |
+  jq -Rn --arg name demo --arg revision fixture --arg repository demo --arg mode checked \
+    --arg tool fixture --arg target unknown --rawfile symbols "$tmp/symbols" \
+    -f scripts/report.jq > "$tmp/checked"
+jq '.verification.results["demo::f"].always=[]' "$tmp/checked" > "$tmp/checked-empty"
+validate "$tmp/checked"
+scripts/diff "$tmp/checked" "$tmp/checked-empty" | jq -e '
+  .base=={functions:3,ensures:1,never_panics:0,total:0,proved_postconditions:2} and .head==.base and
+  .changes==[{function:"demo::f",field:"always",removed:["io: ⊤"],added:[],classification:"potential_regression"}]'
+for invalid in '.version="0.4"' '.verification.results["demo::f"].always=null' \
+  '.verification.results["demo::f"].always += .verification.results["demo::f"].always'; do
+  jq "$invalid" "$base" > "$tmp/head"
+  if validate "$tmp/head" 2>/dev/null; then echo "Accepted $invalid" >&2; exit 1; fi
+  gate 2
+done
+jq '.verification.results["demo::f"].proved += ["always"]' "$tmp/checked" > "$tmp/head"
+if validate "$tmp/head" 2>/dev/null; then echo 'Accepted always proof flag' >&2; exit 1; fi
+gate 2
+if printf 'pub fn f() always io { ⊤ }\n{}\n' |
+    gawk -v crate=demo -f scripts/inventory.awk - >/dev/null 2>&1; then
+  echo 'accepted inline always clause' >&2
+  exit 1
+fi
 for invalid in 'ensures broken {' 'ensures { }' 'ensures nested { { x } }' '#[cfg(test)]'; do
   printf 'pub fn f()\n%s\n' "$invalid" > "$tmp/invalid.rt"
   if gawk -v crate=demo -f scripts/inventory.awk "$tmp/invalid.rt" >/dev/null 2>&1; then

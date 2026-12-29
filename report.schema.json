@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Rattle verification coverage report 0.4",
+  "title": "Rattle verification coverage report",
   "type": "object",
   "additionalProperties": false,
   "required": ["version"],
   "anyOf": [{"required":["verification"]},{"required":["implementation"]},{"required":["contract"]},{"required":["review"]}],
   "properties": {
-    "version": {"const": "0.4"},
+    "version": {"enum": ["0.4", "0.5"]},
     "build": {
       "type":"object", "additionalProperties":false,
       "required":["repository","revision","crate","target","features","scope","tests","toolchain"],
@@ -78,6 +78,12 @@
   },
   "allOf": [
     {
+      "if":{"properties":{"version":{"const":"0.4"}}},
+      "then":{"properties":{"verification":{"properties":{"results":{"additionalProperties":{"properties":{
+        "always":false
+      }}}}}}}
+    },
+    {
       "if": {"anyOf":[
         {"required":["verification"]},
         {"required":["implementation"]},
@@ -100,7 +106,7 @@
     "result":{
       "type":"object","additionalProperties":false,"required":["requires","ensures","proved"],
       "properties":{
-        "requires":{"$ref":"#/$defs/list"},"ensures":{"$ref":"#/$defs/list"},
+        "requires":{"$ref":"#/$defs/list"},"ensures":{"$ref":"#/$defs/list"},"always":{"$ref":"#/$defs/list"},
         "proved":{"type":"array","uniqueItems":true,"items":{"enum":["ensures","never_panics","total"]}}
       },
       "if":{"properties":{"proved":{"contains":{"const":"ensures"}}}},

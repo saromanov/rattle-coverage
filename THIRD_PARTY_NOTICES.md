@@ -76,3 +76,13 @@ contains the original manifest and seven unchanged JSON documents
 an MIT license to those documents. See the contributor’s permission above
 and the [original manifest](https://rattle-index.vencrow.chatgpt.site/witnesses/naming-matters/manifest.json)
 for provenance and scope.
+
+## Sinapsi SSH gateway benchmark fixtures
+
+Copyright (c) 2026 insalata-fresca
+
+The [mutation reports and evidence](examples/triage/sinapsi-sshgw/) and
+[synthetic replay reports and evidence](examples/witnesses/sinapsi-sshgw/)
+are unchanged copies from the
+[published benchmark](https://github.com/insalata-fresca/sinapsi-sshgw/tree/c805d419042f2637feb9f7cbd78dbac667958913/benchmarks/rattle-coverage).
+They retain the [upstream MIT license](LICENSES/sinapsi-sshgw-MIT.txt).

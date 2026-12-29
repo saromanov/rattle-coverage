@@ -20,7 +20,7 @@ function emit(kind,value) { print id,dir FILENAME,line,kind,value }
     if (!depth && !pending && !flag && raw=="#[cfg(test)]") { testmod=1; next }
     if (check ~ /"|\/\*|#\[cfg/ || raw ~ /r#*"/) fail("unsupported syntax")
     if (!depth && !pending && !flag && raw=="#![targets(\"\")]") next
-    if (clause || (pending && match(raw,/^(requires|ensures)([ \t]+[A-Za-z_][A-Za-z_0-9]*)?[ \t]*\{/,m))) {
+    if (clause || (pending && match(raw,/^(requires|ensures|always)([ \t]+[A-Za-z_][A-Za-z_0-9]*)?[ \t]*\{/,m))) {
         if (!clause) {
             clause=m[1]
             label=m[2]
@@ -59,7 +59,8 @@ function emit(kind,value) { print id,dir FILENAME,line,kind,value }
             next
         }
         if (match(raw,/^(pub(\([^)]*\))? )?fn +([a-zA-Z_][a-zA-Z_0-9]*)[(<]/,m)) {
-            if (pending || raw ~ /(ensures|requires)( +[A-Za-z_0-9]+)? *\{/) fail("put contract clauses on separate lines")
+            if (pending || raw ~ /(ensures|requires)( +[A-Za-z_0-9]+)? *\{/ ||
+                raw ~ /[ \t]always([ \t]+[A-Za-z_0-9]+)?[ \t]*\{/) fail("put contract clauses on separate lines")
             id=prefix[FILENAME] "::" m[3]
             line=FNR
             emit("function",flag)

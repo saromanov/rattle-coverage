@@ -35,8 +35,11 @@ git clone https://github.com/saromanov/ratwc.git ratwc-source
 git -C ratwc-source checkout --detach 3f232cf7384dd2cf896a5c0ff1eeec64779e0c4f
 scripts/generate ratwc-source ratwc-output ratwc
 jq -e -f scripts/check.jq ratwc-output/report.json
-diff -u examples/ratwc/report.json ratwc-output/report.json
+scripts/diff examples/ratwc/report.json ratwc-output/report.json
 ```
+
+The recorded report uses format v0.4. The current generator emits v0.5 with
+an empty `always` list for each function in this crate.
 
 The JSON references `ratwc.verdict` relative to the generated output bundle.
 The repository includes only the report. The generator creates the executable

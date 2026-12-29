@@ -33,3 +33,5 @@ unmatched counts. Proof and mutation summaries remain unavailable. These example
 [issue #2](https://github.com/saromanov/rattle-coverage/issues/2).
 
 See also the [seven external Naming Matters observations](naming-matters/README.md).
+The [Sinapsi SSH gateway replay fixtures](sinapsi-sshgw/README.md) show two
+comparable observations changing from match to mismatch.
