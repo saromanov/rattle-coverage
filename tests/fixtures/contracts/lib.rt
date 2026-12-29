@@ -1,0 +1,18 @@
+#[cfg(test)]
+mod tests;
+pub mod inner;
+pub fn f(x: u8) -> u8
+    requires {
+        x < 42
+    }
+    ensures same {
+        result ≡
+          x // same input
+    }
+    ensures { result < 42 }
+    always io {
+        ⊤
+    }
+{
+    x
+}

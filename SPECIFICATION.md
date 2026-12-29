@@ -1,9 +1,10 @@
-# Rattle verification coverage report v0.4
+# Rattle verification coverage report v0.5
 
 This working draft defines one JSON document per crate, revision and build configuration.
 The [schema](report.schema.json) uses [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12).
 The report version evolves independently of the schema dialect.
-The schema accepts only version `"0.4"`.
+The schema accepts versions `"0.4"` and `"0.5"`. The optional `always` field
+in per-function verification results is available in v0.5.
 
 ## Document structure
 
@@ -28,7 +29,7 @@ Other rules below, including identifier stability, remain the responsibility of 
 
 ## Writing and merging reports
 
-- Emit `version` as the string `"0.4"` for this draft and include at least one evidence section. Omission means unavailable.
+- Emit `version` as the string `"0.5"` for this draft and include at least one evidence section. Omission means unavailable.
   Reject duplicate JSON keys during parsing. Use immutable revision and
   toolchain identifiers, sorted enabled features, and a target identifying
   the executable when scope is reachable. Use repository-relative paths and
@@ -53,6 +54,9 @@ to that function. A successful crate build alone cannot populate these rows.
 Use an empty proved list for skipped proofs, exclusions or unavailable mappings.
 Missing membership means no recorded proof. Never infer a counterexample.
 Requires and ensures hold individual source clauses, including unproved ones.
+The optional `always` list holds declared clauses such as `always io`, which
+states what holds after each system call. Omission means unrecorded and `[]`
+means known empty. These declarations are outside `proved` and all proof counts.
 The ensures flag means all explicit postconditions were proved. Count total
 towards never_panics. Rows overlap. Divide each count by the complete scoped
 inventory only for checked builds. An empty inventory gives no percentage.
@@ -117,7 +121,7 @@ out by the specification. See the [examples](examples/triage/README.md).
 An adapter for rattle-review could emit this section alone. Source edits are
 review prompts. Semantic implication requires independent evidence.
 
-### Review findings in v0.4
+### Review findings
 
 A `review` object requires nonempty `producer`, `base`, `repository`, `head`
 and a `findings` array. `base` and `head` identify the compared revisions and
@@ -211,15 +215,17 @@ witness never establishes a fix. See the [worked examples](examples/witnesses/RE
 ## Comparison boundaries
 
 The generator joins clause lines with spaces, collapses horizontal whitespace
-and records a named clause as `name: expression`. Checked named clauses also
-require their individual theorem symbol. For complete checked inventories,
+and records a named clause as `name: expression`. In checked mode, named
+`requires` and `ensures` clauses also require their individual theorem symbol.
+For complete checked inventories,
 `proved_postconditions` sums the lengths of the ensures lists on rows with
 the ensures proof flag. The existing `ensures` count still counts functions.
 
 The sample diff compares matching functions and unordered clause strings.
-Each change has a classification. A removed postcondition or added
-precondition is a `potential_regression`. Other clause changes are
-`postcondition_added` or `precondition_removed`. Proof changes use
+It compares `always` for a function only when both results contain the field.
+A removed postcondition, removed `always` declaration or added precondition
+is a `potential_regression`. Other clause changes are `postcondition_added`,
+`always_added` or `precondition_removed`. Proof changes use
 `proof_loss` when any flag disappears and `proof_gain` otherwise.
 For two complete inventories, `removed_functions` lists absent function IDs
 and their previous postconditions. Otherwise this field is null.
@@ -231,5 +237,5 @@ or incomparable. New sites, removed functions, trust changes and review finding
 identity changes require separate inspection in this prototype. Do not gate merges
 on a composite score.
 
-Before freezing 0.4, agree on stable compiler function IDs, how AnTT evidence
+Before freezing the format, agree on stable compiler function IDs, how AnTT evidence
 maps to source clauses, and which proof dependencies a mutation run rebuilds.

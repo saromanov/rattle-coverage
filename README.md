@@ -8,7 +8,7 @@ A function can still pass verification after someone removes an important
 postcondition. Counting functions with proofs can hide that change.
 This project proposes a shared JSON format for comparing Rattle builds in CI.
 
-**Draft v0.4** · [Specification](SPECIFICATION.md) · [JSON Schema](report.schema.json) · [Issue #6](https://github.com/saromanov/rattle-coverage/issues/6) · [Discussion in Rattle #355](https://github.com/anthropics/rattle/issues/355)
+**Draft v0.5** · [Specification](SPECIFICATION.md) · [JSON Schema](report.schema.json) · [Issue #6](https://github.com/saromanov/rattle-coverage/issues/6) · [Discussion in Rattle #355](https://github.com/anthropics/rattle/issues/355)
 
 [Try the determinant and max witnesses](examples/witnesses/README.md) to compare a concrete result with an independent expectation, even without a proof verdict.
 
@@ -129,6 +129,11 @@ A build or mapping failure exits nonzero. Use
 declarations only. This sets the verdict to `skipped` and leaves every
 `proved` array empty.
 
+Both modes inventory `always io` declarations in the v0.5 `always` field.
+The generator emits `[]` for functions with no such declarations. The diff
+compares `always` only when both reports record it for the same function.
+These declarations are outside the proof counts and the removed-ensures policy.
+
 ### Libraries and contract changes in CI
 
 Pass the crate directory, including a subdirectory of a larger Git checkout.
@@ -154,7 +159,7 @@ Exit 2 indicates a comparison or input error, including partial inventories
 under the policy. Two complete scans can check declarations without proofs.
 Only complete checked builds get proof counts.
 
-Run `tests/contracts.sh` without Rattle. For the proof integration test, run
+`tests/contracts.sh` needs Python jsonschema. For the proof integration test, run
 `tests/ironwire.sh ../Ironwire` with a local checkout containing
 [031334e](https://github.com/chtouroudev-ui/Ironwire/tree/031334e81f3176d8fe7b5959a3b8767972ce0838/crates/request_line),
 Rattle and Python jsonschema. The test removes `settled` and its proof in a
@@ -170,7 +175,7 @@ code and closures are excluded. Methods, other conditional compilation,
 item macros, nested clause braces, quoted contract strings and block comments
 are unsupported. Review the inventory before relying on counts.
 
-The adapter matches explicit declarations with generated contract names
+The adapter matches `requires` and `ensures` declarations with generated contract names
 in the checked theorem. This is a toolchain-specific heuristic, not a
 compiler evidence API. It does not extract axioms or perform mutation tests.
 Tested with Rattle `3237c149` and [ratwc at 3f232cf](https://github.com/saromanov/ratwc/tree/3f232cf7384dd2cf896a5c0ff1eeec64779e0c4f).

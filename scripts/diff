@@ -11,13 +11,17 @@ fi
 for report in "$@"; do
   jq -e -s '
     def clauses: type=="array" and all(.[]; type=="string" and length>0);
-    length==1 and (.[0] |
+    length==1 and (.[0] | .version as $version |
       if has("build") or has("functions") or has("verification") or
          has("implementation") or has("contract") then
         (.build|type=="object") and (.functions|type=="object") and
         (.verification==null or
           ((.verification.results|type=="object") and
-           all(.verification.results[]; (.ensures|clauses) and (.requires|clauses) and (.proved|clauses))))
+           all(.verification.results[];
+             (.ensures|clauses) and (.requires|clauses) and (.proved|clauses) and
+             all(.proved[]; IN("ensures", "never_panics", "total")) and
+             (if has("always") then $version=="0.5" and (.always|clauses and length==(unique|length))
+              else true end))))
       else
         (.review|type=="object") and (.review.findings|type=="array")
       end)
