@@ -16,6 +16,8 @@ This project proposes a shared JSON format for comparing Rattle builds in CI.
 
 [Mutation triage in v0.4](examples/triage/README.md) records reviewer labels and follow-up checks separately from the original outcome.
 
+[Radiolaria P2](examples/triage/radiolaria-p2/README.md) shows a proof rejection while the admitted answer count stays unchanged.
+
 ## Try the example
 
 You only need Git and `jq` for this walkthrough. On Ubuntu or Debian, install

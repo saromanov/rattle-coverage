@@ -110,6 +110,10 @@ to the bundle in `artifact`, and exactly one `result` below.
 | `contract_violation` | A validated counterexample satisfying the preconditions and violating the contract, or a checked proof of violation. |
 | `verified_after_repair` | A checked verdict for the same mutant with only proof changes. Keep the specification, assumptions and build scope fixed. |
 
+An unchanged count of admitted answer exports does not establish that the
+theorem check passed. Restoring the original implementation is not a proof
+repair of the same mutant and does not justify `verified_after_repair`.
+
 Omission means no follow-up reported. A failed proof or a failed repair alone
 cannot establish a violation. If the contract itself was mutated, hold that
 mutated contract fixed for the follow-up. The schema validates the presence
