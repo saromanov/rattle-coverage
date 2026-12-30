@@ -13,8 +13,9 @@ for report in "$@"; do
     def clauses: type=="array" and all(.[]; type=="string" and length>0);
     length==1 and (.[0] | .version as $version |
       if has("build") or has("functions") or has("verification") or
-         has("implementation") or has("contract") then
+         has("implementation") or has("contract") or has("replay") then
         (.build|type=="object") and (.functions|type=="object") and
+        ((has("replay")|not) or $version=="0.5") and
         (.verification==null or
           ((.verification.results|type=="object") and
            all(.verification.results[];

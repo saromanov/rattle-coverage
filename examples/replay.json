@@ -1,0 +1,30 @@
+{
+  "version": "0.5",
+  "build": {
+    "repository": "example/shop", "revision": "shop-v2", "crate": "coupons",
+    "target": "x86_64-unknown-linux-gnu", "features": [],
+    "scope": "all", "tests": false, "toolchain": "rattle-demo"
+  },
+  "functions": {},
+  "replay": {
+    "producer": "coupon-demo@1",
+    "baseline": "shop-v1",
+    "rules": {
+      "unknown": {
+        "case_set": "One request each for SAVE and OLD",
+        "reached_when": "The code is absent from the catalog",
+        "cases": 2, "reached": 0, "changed": 0
+      },
+      "active": {
+        "case_set": "One request each for SAVE and OLD",
+        "reached_when": "The code is active (SAVE)",
+        "cases": 2, "reached": 1, "changed": 0
+      },
+      "expired": {
+        "case_set": "One request each for SAVE and OLD",
+        "reached_when": "The code has expired (OLD)",
+        "cases": 2, "reached": 1, "changed": 1
+      }
+    }
+  }
+}

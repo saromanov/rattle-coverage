@@ -4,7 +4,7 @@ This working draft defines one JSON document per crate, revision and build confi
 The [schema](report.schema.json) uses [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12).
 The report version evolves independently of the schema dialect.
 The schema accepts versions `"0.4"` and `"0.5"`. The optional `always` field
-in per-function verification results is available in v0.5.
+in verification results and the optional `replay` section are available in v0.5.
 
 ## Document structure
 
@@ -17,14 +17,16 @@ in per-function verification results is available in v0.5.
 | `implementation` | Mutations of function bodies | Optional |
 | `contract` | Mutations of specifications | Optional |
 | `review` | Findings relative to a base revision | Optional |
+| `replay` | Cases that reached each rule and changed responses | Optional |
 
 Include at least one optional section. `build` and `functions` may both be omitted
 only when `review` is the sole evidence section. If `verification`,
-`implementation`, `contract`, `build` or `functions` is present, both `build`
-and `functions` are required. See the [example report](examples/head.json) for all four evidence sections.
+`implementation`, `contract`, `replay`, `build` or `functions` is present, both `build`
+and `functions` are required. See the [combined report](examples/head.json)
+and the [replay example](examples/replay.json).
 Validate each document against the schema, then run [check.jq](scripts/check.jq)
 to check function references when functions are present, complete inventories,
-evidence for checked survivors and review repository and head consistency.
+evidence for checked survivors, replay count ordering and review repository and head consistency.
 Other rules below, including identifier stability, remain the responsibility of producers.
 
 ## Writing and merging reports
@@ -79,6 +81,29 @@ For example, 1,140 rejected and 82 survivors give 1,140/1,222, with 11
 compile failures reported separately. A surviving deleted postcondition may
 still matter to external callers. Weakening a precondition can make the
 implementation harder to prove. Preserve the operator and actual edit.
+
+### Replay counts
+
+`replay` names the `producer` and the `baseline` run or revision used for
+comparison. Its `rules` object maps each reported rule ID to one row.
+Describe the inputs and counting unit in `case_set` and the condition that
+triggers the rule in `reached_when`.
+
+- `cases` counts the cases in that set.
+- `reached` counts cases that triggered the rule in the reported build.
+- `changed` counts those reached cases whose full response differs from the
+  baseline for the same input. A different reason alone counts.
+
+Count each case at most once per rule. An absent row means unreported.
+An explicit zero records a measurement. The schema accepts integers from
+0 through 2^53 minus 1 for exact comparison in jq. Run `scripts/check.jq`
+after schema validation to enforce `changed <= reached <= cases`.
+
+In the [synthetic example](examples/replay.json), both codes are known.
+The unknown-code rule never fires. SAVE still gives the same discount.
+Both revisions reject OLD, but the reason changes from `invalid` to `expired`.
+These counts are separate from proof coverage, mutation totals and
+individual witnesses. The sample diff ignores them.
 
 ### Mutation triage and proof follow-up
 
@@ -135,8 +160,8 @@ When both `build` and `review` are present, `review.repository` must equal
 
 Review-only reports omit `build` and `functions`. That shape is allowed only when
 `review` is the sole evidence section. A report with `build` or `functions` must
-include both, and any `verification`, `implementation` or `contract` section
-requires both as before.
+include both. The same applies to reports containing `verification`,
+`implementation`, `contract` or `replay`.
 
 Each entry in `review.findings` requires nonempty `rule`, `message` and `path`,
 a one-based `line`, and `side`. `side` is `base` or `head` and identifies which

@@ -95,3 +95,38 @@ for invalid in 'ensures broken {' 'ensures { }' 'ensures nested { { x } }' '#[cf
     exit 1
   fi
 done
+
+# Replay is optional in v0.5. Check the shape before comparing counts in jq.
+replay=examples/replay.json
+validate "$replay"
+jq -e -f scripts/check.jq "$replay" >/dev/null
+jq -e '.replay.rules | [.unknown, .active, .expired] |
+  map([.cases,.reached,.changed]) == [[2,0,0],[2,1,0],[2,1,1]]' "$replay"
+for edit in '.version="0.4"' 'del(.build,.functions)' '.replay.rules={}' \
+  'del(.replay.rules.active.case_set)' '.replay.rules.active.reached_when=""' \
+  '.replay.rules.active.cases=9007199254740992' '.replay.rules.active.reached=0.5' \
+  '.replay.rules.active.changed=-1'; do
+  jq "$edit" "$replay" > "$tmp/bad"
+  if validate "$tmp/bad" 2>/dev/null; then echo "Accepted $edit" >&2; exit 1; fi
+done
+for edit in '.replay.rules.active.changed=2' '.replay.rules.active.reached=3'; do
+  jq "$edit" "$replay" > "$tmp/bad"
+  validate "$tmp/bad"
+  if jq -e -f scripts/check.jq "$tmp/bad" >/dev/null 2>&1; then
+    echo "Accepted $edit" >&2; exit 1
+  fi
+done
+
+# Adding replay evidence leaves the existing proof and mutation comparison intact.
+jq --slurpfile sample "$replay" '.version="0.5" | .replay=$sample[0].replay' examples/head.json > "$tmp/with-replay"
+validate "$tmp/with-replay"
+scripts/diff examples/base.json examples/head.json > "$tmp/expected"
+scripts/diff examples/base.json "$tmp/with-replay" > "$tmp/actual"
+diff "$tmp/expected" "$tmp/actual"
+for edit in '{version,review,replay}' '.version="0.4"'; do
+  jq "$edit" "$tmp/with-replay" > "$tmp/bad"
+  if validate "$tmp/bad" 2>/dev/null; then echo "Accepted $edit" >&2; exit 1; fi
+  status=0
+  scripts/diff "$tmp/bad" "$tmp/bad" >/dev/null 2>&1 || status=$?
+  test "$status" = 2
+done

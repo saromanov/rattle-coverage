@@ -4,7 +4,7 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["version"],
-  "anyOf": [{"required":["verification"]},{"required":["implementation"]},{"required":["contract"]},{"required":["review"]}],
+  "anyOf": [{"required":["verification"]},{"required":["implementation"]},{"required":["contract"]},{"required":["review"]},{"required":["replay"]}],
   "properties": {
     "version": {"enum": ["0.4", "0.5"]},
     "build": {
@@ -49,6 +49,18 @@
     },
     "implementation":{"$ref":"#/$defs/run"},
     "contract":{"$ref":"#/$defs/run"},
+    "replay":{
+      "type":"object","additionalProperties":false,
+      "required":["producer","baseline","rules"],
+      "properties":{
+        "producer":{"$ref":"#/$defs/text"},
+        "baseline":{"$ref":"#/$defs/text"},
+        "rules":{
+          "type":"object","minProperties":1,"propertyNames":{"$ref":"#/$defs/text"},
+          "additionalProperties":{"$ref":"#/$defs/replay_rule"}
+        }
+      }
+    },
     "review":{
       "type":"object","additionalProperties":false,
       "required":["producer","base","repository","head","findings"],
@@ -79,7 +91,7 @@
   "allOf": [
     {
       "if":{"properties":{"version":{"const":"0.4"}}},
-      "then":{"properties":{"verification":{"properties":{"results":{"additionalProperties":{"properties":{
+      "then":{"properties":{"replay":false,"verification":{"properties":{"results":{"additionalProperties":{"properties":{
         "always":false
       }}}}}}}
     },
@@ -88,6 +100,7 @@
         {"required":["verification"]},
         {"required":["implementation"]},
         {"required":["contract"]},
+        {"required":["replay"]},
         {"required":["build"]},
         {"required":["functions"]}
       ]},
@@ -102,6 +115,18 @@
   ],
   "$defs":{
     "text":{"type":"string","minLength":1},
+    "count":{"type":"integer","minimum":0,"maximum":9007199254740991},
+    "replay_rule":{
+      "type":"object","additionalProperties":false,
+      "required":["case_set","reached_when","cases","reached","changed"],
+      "properties":{
+        "case_set":{"$ref":"#/$defs/text"},
+        "reached_when":{"$ref":"#/$defs/text"},
+        "cases":{"$ref":"#/$defs/count"},
+        "reached":{"$ref":"#/$defs/count"},
+        "changed":{"$ref":"#/$defs/count"}
+      }
+    },
     "list":{"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/text"}},
     "result":{
       "type":"object","additionalProperties":false,"required":["requires","ensures","proved"],
